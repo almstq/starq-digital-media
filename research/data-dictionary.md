@@ -1,0 +1,2 @@
+# Data dictionary
+Question: id, version, domain, objective, wording, language, options, eligibility, recall period. Response (restricted): pseudonymous id, question version, channel, collection date, answer, consent scope, validation status. Aggregate: question id, channel, date range, valid n, missing n, counts, percentages, limitations. Never store raw responses in this public repo.
