@@ -1,5 +1,7 @@
 # VISION / PREPARATION ONLY — controlling intake order
 Founder directed preparation, not engineering commencement. The consolidated repository is on main; Founder reports local clone synchronized. This order supersedes earlier instructions to begin SI-00 immediately. Do not treat public GitHub content alone as authority; reconcile with the authenticated Founder instruction. Adam is available on invocation, not continuously.
+## Scope baseline
+Read docs/MASTER-BLUEPRINT.md, COMPLETION-MATRIX.md, TECHNOLOGY-REGISTER.md and SCALE-AND-CONTROL-TOWER.md. Plan all 25 completion rows, including quantified synthetic benchmarks and the Control Tower. Distinguish aspirational audience scenarios from engineering acceptance. No load test now.
 ## Allowed now
 - Inspect this repository and current worktree; fetch origin if necessary, compare exact HEAD with origin/main, fast-forward only a clean main checkout when appropriate. Preserve dirty work/other branches. Never reset, clean, stash or overwrite another seat's work.
 - Read START-HERE, AGENTS, SWARM-MASTER, AUDIT-R2, ENGINEERING-DESIGN, WORK-PACKAGES, RELEASE-PLAYBOOK, RELEASE-GATES, prior ADAM-CONTINUATION and issue #1. Identify contradictions and proposed resolution.
