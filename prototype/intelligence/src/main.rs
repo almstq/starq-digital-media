@@ -24,7 +24,10 @@ async fn ingest(State(db):State<SqlitePool>,Json(o):Json<Observation>)->Result<(
  Ok((if n==1{StatusCode::CREATED}else{StatusCode::OK},Json(serde_json::json!({"inserted":n==1}))))
 }
 async fn counts(State(db):State<SqlitePool>)->Result<Json<Vec<Count>>,ApiError>{
- Ok(Json(sqlx::query_as("SELECT question,answer,COUNT(*) AS count FROM observations GROUP BY question,answer ORDER BY question,answer LIMIT 1000").fetch_all(&db).await.map_err(db_error)?))
+ // Fetch one extra group so the prototype never presents partial research as complete.
+ let rows:Vec<Count>=sqlx::query_as("SELECT question,answer,COUNT(*) AS count FROM observations GROUP BY question,answer ORDER BY question,answer LIMIT 1001").fetch_all(&db).await.map_err(db_error)?;
+ if rows.len()>1000{return Err((StatusCode::UNPROCESSABLE_ENTITY,"Counts exceed the prototype limit of 1,000 groups; no partial results returned"))}
+ Ok(Json(rows))
 }
 fn app(db:SqlitePool)->Router{Router::new().route("/",get(||async{Html(include_str!("../ui/index.html"))})).route("/social-accounts",get(||async{Html(include_str!("../ui/social-accounts.html"))})).route("/health",get(||async{"ok"})).route("/observations",post(ingest)).route("/counts",get(counts)).with_state(db)}
 #[tokio::main]
@@ -36,6 +39,40 @@ async fn main()->Result<(),Box<dyn std::error::Error>>{
 #[cfg(test)]
 mod tests{
  use super::*;
+ use axum::{body::{Body,to_bytes},http::Request};
+ use tower::ServiceExt;
+ #[tokio::test]
+ async fn http_contract(){
+ let router=app(init("sqlite::memory:").await.unwrap());
+ for (path,expected) in [("/","Evidence intake"),("/social-accounts","Manual shortcuts only"),("/health","ok")]{
+ let response=router.clone().oneshot(Request::builder().uri(path).body(Body::empty()).unwrap()).await.unwrap();
+ assert_eq!(response.status(),StatusCode::OK);
+ let body=to_bytes(response.into_body(),16384).await.unwrap();
+ assert!(std::str::from_utf8(&body).unwrap().contains(expected));
+ }
+ for (body,status) in [
+ (r#"{"source":"fixture","external_key":"1","question":"Q","answer":null}"#,StatusCode::CREATED),
+ (r#"{"source":"fixture","external_key":"1","question":"Q","answer":null}"#,StatusCode::OK),
+ (r#"{"source":"fixture","external_key":"1","question":"Q","answer":"changed"}"#,StatusCode::CONFLICT),
+ (r#"{"source":" ","external_key":"2","question":"Q","answer":null}"#,StatusCode::UNPROCESSABLE_ENTITY),
+ ("{",StatusCode::BAD_REQUEST)]{
+ let response=router.clone().oneshot(Request::builder().method("POST").uri("/observations").header("Content-Type","application/json").body(Body::from(body)).unwrap()).await.unwrap();
+ assert_eq!(response.status(),status);
+ }
+ let response=router.oneshot(Request::builder().uri("/counts").body(Body::empty()).unwrap()).await.unwrap();
+ assert_eq!(response.status(),StatusCode::OK);
+ let body=to_bytes(response.into_body(),16384).await.unwrap();
+ assert_eq!(serde_json::from_slice::<serde_json::Value>(&body).unwrap(),serde_json::json!([{"question":"Q","answer":null,"count":1}]));
+ }
+ #[tokio::test]
+ async fn counts_refuse_incomplete_results(){
+ let db=init("sqlite::memory:").await.unwrap();
+ sqlx::query("WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM n WHERE x<1000) INSERT INTO observations SELECT 'fixture', CAST(x AS TEXT), CAST(x AS TEXT), NULL FROM n").execute(&db).await.unwrap();
+ assert_eq!(counts(State(db.clone())).await.unwrap().0.len(),1000);
+ sqlx::query("INSERT INTO observations VALUES ('fixture','extra','extra',NULL)").execute(&db).await.unwrap();
+ let result=counts(State(db)).await;
+ assert!(matches!(result,Err((StatusCode::UNPROCESSABLE_ENTITY,_))),"Partial research counts must not be returned as success");
+ }
  #[tokio::test]
  async fn duplicate_and_missing(){
  let db=init("sqlite::memory:").await.unwrap();

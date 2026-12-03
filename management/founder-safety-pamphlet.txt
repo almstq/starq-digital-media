@@ -1,0 +1,43 @@
+STARQ DIGITAL MEDIA & INTELLIGENCE
+Founder safety card — development edition
+
+WHAT IS READY
+This is a demonstration workspace, not your live research system.
+Use made-up examples only. It cannot publish posts or connect your accounts.
+Your existing website and social accounts are unchanged by this work.
+
+WHAT IS NOT READY
+The one-click Start, Pause, Emergency Stop and Restore controls are not
+installed. There is no verified automatic backup or recovery shortcut yet.
+Do not rely on older instructions that tell you to choose these buttons.
+This card is safety guidance, not a completed recovery system.
+
+IF SOMETHING LOOKS WRONG
+1. Stop entering information. Do not approve or publish anything.
+2. Keep the screen message, or take a picture without private information.
+3. Leave your files intact. Do not delete, reset, reinstall or restore them.
+4. Contact VISION in your usual conversation and describe what you saw.
+   Engineering tracking: github.com/almstq/starq-digital-media/issues/1
+   Never put private information in that public discussion.
+
+IF THE WINDOW WILL NOT OPEN
+Leave your files intact and contact VISION. Repeatedly opening launchers
+may not help. Closing the browser does NOT prove the workspace has stopped.
+Do not stop unrelated Starq applications or restart the whole computer as
+a substitute for a verified project stop.
+
+IF AN ACCOUNT ASKS YOU TO SIGN IN
+Open the provider's official website yourself. Keep passwords and security
+codes on that site. Do not send them to an agent, GitHub or a chat.
+The demonstration's social buttons are links, not proof of account access.
+
+IF INFORMATION APPEARS LOST
+Stop adding new information. Preserve the current files. Ask VISION to
+check the available backups before restoring anything. GitHub stores the
+software; it is not a backup of your research information.
+
+BEFORE YOU USE THIS FOR REAL WORK
+VISION must provide and independently test a private installation card
+with working shortcuts, verified backup locations and a recovery exercise
+you can complete without commands or an AI agent. Production release and
+publication still require your approval.

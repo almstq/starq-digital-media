@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - 'prototype/intelligence/**'
+      - '.github/workflows/intelligence-prototype.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,8 +17,10 @@ jobs:
     defaults:
       run:
         working-directory: prototype/intelligence
+    # Commands are static; no untrusted event text is interpolated.
     steps:
       - uses: actions/checkout@v4
       - run: rustup update stable
-      - run: cargo +stable test
-      - run: cargo +stable build --release
+      - run: cargo +stable test --locked
+      - run: cargo +stable build --release --locked
+      - run: node --test tests/ui.test.cjs
