@@ -1,0 +1,2 @@
+# Methodology
+Separate organic platform responses from future structured field interviews. Social responses are self-selected, not population estimates. Preserve question version, channel, dates, denominator, missing answers, duplicate handling and coding rules. Report counts and percentages with sample limitations. Validate AI extraction and translations with human review. Seek disconfirming evidence; do not frame questions to prove a predetermined conclusion. Publish aggregate results only.
