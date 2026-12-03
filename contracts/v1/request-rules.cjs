@@ -16,9 +16,8 @@ function validMetricsQuery(q){
 // Cursor records come ONLY from an authoritative server lookup of an opaque random token.
 // Not a token generator, cryptographic verifier, database or production permission check.
 function cursorDisposition(record,subject,project,now){
- if(!record||record.subject!==subject||record.project!==project)return 404;
+ if(!record||record.subject!==subject||record.project!==project||record.authorized!==true)return 404;
  if(!Number.isFinite(now)||!Number.isFinite(record.expiresAt)||record.expiresAt<=now||record.snapshotValid!==true)return 409;
- if(!record.authorized)return 404;
  return 200;
 }
 module.exports={validMissing,validMetricsQuery,cursorDisposition};
