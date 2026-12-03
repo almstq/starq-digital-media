@@ -11,7 +11,7 @@ const pub=()=>({...ctx('publisher',['publication.publish']),resource:resource(),
 const pubReq=req('publication.publish',{resourceId:'doc',revision:2});
 const review=()=>({...ctx('reviewer',['finding.review']),resource:resource('finding')});
 const reviewReq=req('finding.review',{resourceId:'doc',revision:2});
-const admin=()=>({...ctx('administrator',['membership.manage']),membershipApproval:approval('membership-authorization','membership.manage',{targetSubject:'other',targetRole:'researcher',operation:'grant'})});
+const admin=()=>({...ctx('administrator',['membership.manage']),membershipIssuerAuthority:{subject:'approver',project:'p1',current:true,canManageMembership:true,allowedRoles:['researcher'],allowedOperations:['grant']},membershipApproval:approval('membership-authorization','membership.manage',{targetSubject:'other',targetRole:'researcher',operation:'grant'})});
 const adminReq=req('membership.manage',{targetSubject:'other',targetRole:'researcher',operation:'grant'});
 const change=(a,k,p)=>({...a,[k]:{...a[k],...p}});
 const cases=[
@@ -71,3 +71,26 @@ test('adapter sees selectors only',()=>{
  assert.equal(authorize('session',{...pubReq,verified:true,approvedRevision:true}).allowed,true);
 });
 test('authority resolver failure denies',()=>assert.equal(createAuthorizer(()=>{throw Error('unavailable')},()=>now)('session',pubReq).allowed,false));
+test('membership issuer removed from project',()=>assert.equal(createAuthorizer(()=>change(admin(),'membershipIssuerAuthority',{current:false}),()=>now)('session',adminReq).allowed,false));
+test('membership issuer cross-project',()=>assert.equal(createAuthorizer(()=>change(admin(),'membershipIssuerAuthority',{project:'p2'}),()=>now)('session',adminReq).allowed,false));
+test('approval itself cross-project',()=>assert.equal(createAuthorizer(()=>change(admin(),'membershipApproval',{project:'p2'}),()=>now)('session',adminReq).allowed,false));
+test('issuer lacks current authority',()=>assert.equal(createAuthorizer(()=>change(admin(),'membershipIssuerAuthority',{canManageMembership:false}),()=>now)('session',adminReq).allowed,false));
+test('issuer cannot grant requested role',()=>assert.equal(createAuthorizer(()=>change(admin(),'membershipIssuerAuthority',{allowedRoles:['auditor']}),()=>now)('session',adminReq).allowed,false));
+test('issuer cannot grant requested operation',()=>assert.equal(createAuthorizer(()=>change(admin(),'membershipIssuerAuthority',{allowedOperations:['revoke']}),()=>now)('session',adminReq).allowed,false));
+test('issuer evidence belongs to someone else',()=>assert.equal(createAuthorizer(()=>change(admin(),'membershipIssuerAuthority',{subject:'other'}),()=>now)('session',adminReq).allowed,false));
+test('missing issuer evidence fails closed',()=>assert.equal(createAuthorizer(()=>({...admin(),membershipIssuerAuthority:null}),()=>now)('session',adminReq).allowed,false));
+test('publication decision declares atomic consumption obligation',()=>{
+ const result=createAuthorizer(()=>pub(),()=>now)('session',pubReq);
+ assert.equal(result.allowed,true);assert.equal(result.obligations.atomicConsumeAndEffect,true);
+ assert.equal(result.obligations.approvalIds.join(','),'independent-review,publication-authorization');
+});
+test('membership decision declares atomic consumption obligation',()=>{
+ const result=createAuthorizer(()=>admin(),()=>now)('session',adminReq);
+ assert.equal(result.allowed,true);assert.equal(result.obligations.atomicConsumeAndEffect,true);
+ assert.equal(result.obligations.approvalIds.join(','),'membership-authorization');
+});
+test('pure decision does not falsely claim consumption',()=>{
+ const authorize=createAuthorizer(()=>pub(),()=>now);
+ assert.equal(authorize('session',pubReq).obligations.atomicConsumeAndEffect,true);
+ assert.equal(authorize('session',pubReq).obligations.atomicConsumeAndEffect,true);
+});
