@@ -11,10 +11,19 @@
   "coordination_issue": 1,
   "manager": "VISION",
   "external_engineering": "Adam",
-  "next_gate": "SI-00 exact-candidate baseline verification and capacity check before implementation cells",
+  "next_gate": "Execute SPRINT-50-EXECUTION.md stages A–E with evidence and dependency gates",
   "note": "Founder explicitly authorized engineering and subagents after VISION preparation report PR #4. This is a coordination record, not an enforcement boundary. No production, provider/account activation, spending or publication authorized.",
   "service_scope": "Isolated local synthetic development/test services only, verified scope and capacity; no public exposure or production.",
   "technical_approval": "Adam",
   "local_execution": "VISION",
-  "founder_role": "Messenger for routine engineering; reserved business and production authority"
+  "founder_role": "Messenger for routine engineering; reserved business and production authority",
+  "sprint": {
+    "target_progress_percent": 50,
+    "starting_indicative_percent": 35,
+    "execution_owner": "VISION",
+    "order": "engineering/SPRINT-50-EXECUTION.md",
+    "delegation": "multiple available bounded engineering cells; respect shared quota, exclusive file scopes, independent review",
+    "merge_authority": "conditional technical integration under sprint gates; no production authorization",
+    "progress_rule": "evidence-based estimate; never claim target if blocked"
+  }
 }
