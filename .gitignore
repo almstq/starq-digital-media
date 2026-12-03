@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+secrets/
+private/
+raw-data/
+recordings/
+exports/
+*.pem
+*.key
