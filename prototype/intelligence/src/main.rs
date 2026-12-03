@@ -1,4 +1,4 @@
-use axum::{extract::State,http::StatusCode,response::Html,routing::{get,post},Json,Router};
+use axum::{extract::{State,Query},http::StatusCode,response::Html,routing::{get,post},Json,Router};
 use serde::{Deserialize,Serialize};
 use sqlx::{sqlite::SqlitePoolOptions,SqlitePool};
 #[derive(Deserialize)]
@@ -29,7 +29,52 @@ async fn counts(State(db):State<SqlitePool>)->Result<Json<Vec<Count>>,ApiError>{
  if rows.len()>1000{return Err((StatusCode::UNPROCESSABLE_ENTITY,"Counts exceed the prototype limit of 1,000 groups; no partial results returned"))}
  Ok(Json(rows))
 }
-fn app(db:SqlitePool)->Router{Router::new().route("/",get(||async{Html(include_str!("../ui/index.html"))})).route("/social-accounts",get(||async{Html(include_str!("../ui/social-accounts.html"))})).route("/health",get(||async{"ok"})).route("/observations",post(ingest)).route("/counts",get(counts)).with_state(db)}
+
+#[derive(Deserialize)]
+struct PageQuery {
+    snapshot: Option<i64>,
+    offset: Option<i64>,
+    limit: Option<i64>,
+    question: Option<String>,
+}
+#[derive(Serialize)]
+struct CountsPage {
+    snapshot: i64,
+    offset: i64,
+    total_groups: i64,
+    total_observations: i64,
+    next_offset: Option<i64>,
+    items: Vec<Count>,
+}
+// A rowid high-water mark is stable ONLY for this append-only synthetic SQLite prototype.
+// Production must use versioned, project-scoped analysis snapshots with deletion invalidation.
+async fn counts_page(State(db):State<SqlitePool>,Query(q):Query<PageQuery>)->Result<Json<CountsPage>,ApiError>{
+    let limit=q.limit.unwrap_or(50);
+    let offset=q.offset.unwrap_or(0);
+    if !(1..=100).contains(&limit)||offset<0||q.snapshot.is_some_and(|s|s<0)
+        ||(offset>0&&q.snapshot.is_none())
+        ||q.question.as_ref().is_some_and(|s|s.trim().is_empty()||s.len()>256){
+        return Err((StatusCode::UNPROCESSABLE_ENTITY,"Invalid counts page parameters"))
+    }
+    let mut tx=db.begin().await.map_err(db_error)?;
+    let high:i64=sqlx::query_scalar("SELECT COALESCE(MAX(rowid),0) FROM observations").fetch_one(&mut *tx).await.map_err(db_error)?;
+    let snapshot=q.snapshot.unwrap_or(high);
+    if snapshot>high{return Err((StatusCode::UNPROCESSABLE_ENTITY,"Snapshot unavailable"))}
+    let filter=q.question.as_deref();
+    let total_observations:i64=sqlx::query_scalar("SELECT COUNT(*) FROM observations WHERE rowid<=? AND (? IS NULL OR question=?)")
+        .bind(snapshot).bind(filter).bind(filter).fetch_one(&mut *tx).await.map_err(db_error)?;
+    let total_groups:i64=sqlx::query_scalar("SELECT COUNT(*) FROM (SELECT 1 FROM observations WHERE rowid<=? AND (? IS NULL OR question=?) GROUP BY question,answer)")
+        .bind(snapshot).bind(filter).bind(filter).fetch_one(&mut *tx).await.map_err(db_error)?;
+    if offset>0&&offset>=total_groups{return Err((StatusCode::UNPROCESSABLE_ENTITY,"Page offset unavailable"))}
+    let items:Vec<Count>=sqlx::query_as("SELECT question,answer,COUNT(*) AS count FROM observations WHERE rowid<=? AND (? IS NULL OR question=?) GROUP BY question,answer ORDER BY question COLLATE BINARY,answer COLLATE BINARY LIMIT ? OFFSET ?")
+        .bind(snapshot).bind(filter).bind(filter).bind(limit).bind(offset).fetch_all(&mut *tx).await.map_err(db_error)?;
+    let end=offset+items.len() as i64;
+    let next_offset=(end<total_groups).then_some(end);
+    tx.commit().await.map_err(db_error)?;
+    Ok(Json(CountsPage{snapshot,offset,total_groups,total_observations,next_offset,items}))
+}
+
+fn app(db:SqlitePool)->Router{Router::new().route("/",get(||async{Html(include_str!("../ui/index.html"))})).route("/social-accounts",get(||async{Html(include_str!("../ui/social-accounts.html"))})).route("/health",get(||async{"ok"})).route("/observations",post(ingest)).route("/counts",get(counts)).route("/counts/page",get(counts_page)).with_state(db)}
 #[tokio::main]
 async fn main()->Result<(),Box<dyn std::error::Error>>{
  let db=init("sqlite://intelligence.db?mode=rwc").await?;
@@ -84,4 +129,43 @@ mod tests{
  let rows=counts(State(db)).await.unwrap().0;
  assert_eq!(rows[0].count,1);assert!(rows[0].answer.is_none());
  }
+
+ #[tokio::test]
+ async fn paginated_snapshot_preserves_complete_groups(){
+    let db=init("sqlite::memory:").await.unwrap();
+    sqlx::query("WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM n WHERE x<1001) INSERT INTO observations SELECT 'fixture', CAST(x AS TEXT), 'Q', printf('%04d',x) FROM n").execute(&db).await.unwrap();
+    let first=counts_page(State(db.clone()),Query(PageQuery{snapshot:None,offset:None,limit:Some(100),question:Some("Q".into())})).await.unwrap().0;
+    assert_eq!(first.total_groups,1001);assert_eq!(first.total_observations,1001);assert_eq!(first.items.len(),100);
+    let snapshot=first.snapshot;
+    sqlx::query("INSERT INTO observations VALUES ('fixture','late','Q','0000'),('fixture','late2','Q','0001'),('fixture','other','R',NULL)").execute(&db).await.unwrap();
+    let mut all:Vec<String>=first.items.into_iter().map(|c|c.answer.unwrap()).collect();
+    let mut next=first.next_offset;
+    while let Some(offset)=next {
+       let page=counts_page(State(db.clone()),Query(PageQuery{snapshot:Some(snapshot),offset:Some(offset),limit:Some(100),question:Some("Q".into())})).await.unwrap().0;
+       assert_eq!(page.total_groups,1001);assert_eq!(page.total_observations,1001);assert!(page.items.iter().all(|c|c.count==1));
+       all.extend(page.items.into_iter().map(|c|c.answer.unwrap()));next=page.next_offset;
+    }
+    assert_eq!(all.len(),1001);assert_eq!(all.first().unwrap(),"0001");assert_eq!(all.last().unwrap(),"1001");
+    assert!(all.windows(2).all(|p|p[0]<p[1]));
+    let fresh=counts_page(State(db),Query(PageQuery{snapshot:None,offset:None,limit:Some(100),question:Some("Q".into())})).await.unwrap().0;
+    assert_eq!(fresh.total_groups,1002);assert_eq!(fresh.total_observations,1003);
+ }
+ #[tokio::test]
+ async fn paginated_http_validation_and_missing(){
+    let db=init("sqlite::memory:").await.unwrap();
+    sqlx::query("INSERT INTO observations VALUES ('fixture','1','Q',NULL),('fixture','2','Q',''),('fixture','3','R',NULL)").execute(&db).await.unwrap();
+    let router=app(db);
+    for uri in ["/counts/page?limit=0","/counts/page?limit=101","/counts/page?offset=1","/counts/page?snapshot=999","/counts/page?question=%20","/counts/page?snapshot=3&offset=9"]{
+       let response=router.clone().oneshot(Request::builder().uri(uri).body(Body::empty()).unwrap()).await.unwrap();
+       assert_eq!(response.status(),StatusCode::UNPROCESSABLE_ENTITY, "{uri}");
+    }
+    let response=router.oneshot(Request::builder().uri("/counts/page?question=Q&limit=2").body(Body::empty()).unwrap()).await.unwrap();
+    assert_eq!(response.status(),StatusCode::OK);
+    let body=to_bytes(response.into_body(),16384).await.unwrap();
+    let value:serde_json::Value=serde_json::from_slice(&body).unwrap();
+    assert_eq!(value["total_groups"],2);assert_eq!(value["total_observations"],2);
+    assert!(value["items"][0]["answer"].is_null());assert_eq!(value["items"][1]["answer"],"");
+    assert!(value["next_offset"].is_null());
+ }
+
 }
