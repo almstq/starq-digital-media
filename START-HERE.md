@@ -1,5 +1,8 @@
 # Start here — Starq Intelligence
-Status: synthetic local prototype; production NOT READY. Read README, AGENTS, engineering/AUDIT-R2.md, engineering/SWARM-MASTER.md, engineering/WORK-PACKAGES.md and engineering/RELEASE-PLAYBOOK.md. VISION PR #2 and Adam R2 PR #3 are merged into main. Start from the current main commit; independently verify the combined candidate before allocating implementation cells. Coordination issue #1. VISION reported Windows locked tests/build passed on its earlier candidate; combined candidate tests remain pending; hosted CI account restriction, independent acceptance pending.
+
+**PREPARATION ONLY.** Read [preparation order](engineering/PREPARATION-ORDER.md) and [execution state](engineering/EXECUTION-STATE.json) first. No tests, builds, worker/service launches or implementation until explicit Founder start. Scope baseline: [master blueprint](docs/MASTER-BLUEPRINT.md), [completion matrix](docs/COMPLETION-MATRIX.md), [scale and Control Tower](docs/SCALE-AND-CONTROL-TOWER.md), [technology register](docs/TECHNOLOGY-REGISTER.md). These dictate intended completion, not prototype tests alone.
+
+Status: synthetic local prototype; production NOT READY. Read README, AGENTS, engineering/AUDIT-R2.md, engineering/SWARM-MASTER.md, engineering/WORK-PACKAGES.md and engineering/RELEASE-PLAYBOOK.md. VISION PR #2 and Adam R2 PR #3 are merged into main. Inspect the current main commit; plan independent verification and cell allocation, but do not execute them yet. Coordination issue #1. VISION reported Windows locked tests/build passed on its earlier candidate; combined candidate tests remain pending; hosted CI account restriction, independent acceptance pending.
 ## Source
 prototype/intelligence; scripts/check-packet.cjs; engineering/examples/work-packet.json.
 ## Product
