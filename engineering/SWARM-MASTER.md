@@ -1,6 +1,6 @@
 # STARQ / Disciplined engineering swarm — VISION initialization
 
-**HOLD:** PREPARATION ONLY. Follow PREPARATION-ORDER.md and EXECUTION-STATE.json now; this guide describes subsequent authorized execution. Do not execute SI-00 or launch workers. Scope is docs/MASTER-BLUEPRINT.md and COMPLETION-MATRIX.md, including SCALE-AND-CONTROL-TOWER.md.
+**ENGINEERING AUTHORIZED:** follow START-ORDER.md and EXECUTION-STATE.json. Adam approves technical architecture and gates; VISION orchestrates local engineering and bounded subagents. Founder routes communication; no routine engineering approval needed from Founder. Scope is docs/MASTER-BLUEPRINT.md, COMPLETION-MATRIX.md and SCALE-AND-CONTROL-TOWER.md.
 
 Purpose: convert founder-originated design into verified software using existing Starq engineering seats, not uncontrolled concurrent agents. Adam external lead; VISION local engineering manager; Founder approves spending, production, account/security changes and public publishing. No business department head appointed.
 ## 1. First session
@@ -18,4 +18,4 @@ Begin one implementer and one bounded reviewer, scale only when measured capacit
 ## 7. Handover and continuity
 Finish safe operation, save work, test, commit/push permitted files, verify remote SHA, record working tree and excluded files, blocker, exact next action in issue #1/PR. No hidden work in session; private runtime state stays restricted. Adam acknowledges on next invocation. Do not assume receipt just because a comment exists. If lease expires, preserve branch/uncommitted work and inspect before reassignment; do not reset another worker. If emergency stop, only managed project processes are in scope; do not kill other studios. 
 ## 8. Initial assignment
-After explicit Founder authorization, start SI-00 only. After acceptance, schedule disjoint SI-01 research and SI-02 frontend counts work. Hold infrastructure/auth work until contracts/permissions verified. See WORK-PACKAGES. Founder needs no terminal instructions except verified emergency card. VISION delivers that card after installation and no-agent drill.
+Begin SI-00 now, then allocate dependent packets after baseline acceptance. After acceptance, schedule disjoint SI-01 research and SI-02 frontend counts work. Hold infrastructure/auth work until contracts/permissions verified. See WORK-PACKAGES. Founder needs no terminal instructions except verified emergency card. VISION delivers that card after installation and no-agent drill.
