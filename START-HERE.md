@@ -1,6 +1,6 @@
 # Start here — Starq Intelligence
 
-**ENGINEERING AUTHORIZED.** Current controlling documents: engineering/START-ORDER.md and engineering/EXECUTION-STATE.json. Adam owns architectural and technical approval; VISION owns local execution. Founder routes communication and retains sensitive business and production decisions. Begin SI-00; delegate bounded subagents subject to capacity. Scope baseline: docs/MASTER-BLUEPRINT.md, docs/COMPLETION-MATRIX.md, docs/SCALE-AND-CONTROL-TOWER.md and docs/TECHNOLOGY-REGISTER.md.
+**ENGINEERING AUTHORIZED.** Current controlling documents: engineering/START-ORDER.md and engineering/EXECUTION-STATE.json. Adam owns architectural and technical approval; VISION owns local execution. Founder relays messages and retains sensitive business and production decisions. Begin SI-00; delegate bounded subagents subject to capacity. Scope baseline: docs/MASTER-BLUEPRINT.md, docs/COMPLETION-MATRIX.md, docs/SCALE-AND-CONTROL-TOWER.md and docs/TECHNOLOGY-REGISTER.md.
 
 Status: synthetic local prototype; production NOT READY. Read README, AGENTS, engineering/AUDIT-R2.md, engineering/SWARM-MASTER.md, engineering/WORK-PACKAGES.md and engineering/RELEASE-PLAYBOOK.md. VISION PR #2 and Adam R2 PR #3 are merged into main. Verify the current main candidate before dependent cell allocation. Coordination issue #1. VISION reported Windows locked tests/build passed on its earlier candidate; combined candidate tests remain pending; hosted CI account restriction, independent acceptance pending.
 ## Source
