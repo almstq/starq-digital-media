@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "status": "not-ready",
+  "gates": [
+    {
+      "id": "G01",
+      "requirement": "scope and repository candidate",
+      "status": "reported",
+      "evidence": []
+    },
+    {
+      "id": "G02",
+      "requirement": "prototype local build/tests",
+      "status": "reported",
+      "evidence": []
+    },
+    {
+      "id": "G03",
+      "requirement": "immutable research identity",
+      "status": "open",
+      "evidence": []
+    },
+    {
+      "id": "G04",
+      "requirement": "authenticated project authorization",
+      "status": "open",
+      "evidence": []
+    },
+    {
+      "id": "G05",
+      "requirement": "PostgreSQL migration and isolation",
+      "status": "open",
+      "evidence": []
+    },
+    {
+      "id": "G06",
+      "requirement": "consent retention deletion lineage",
+      "status": "open",
+      "evidence": []
+    },
+    {
+      "id": "G07",
+      "requirement": "durable processing and reproducibility",
+      "status": "open",
+      "evidence": []
+    },
+    {
+      "id": "G08",
+      "requirement": "social authorization and vault",
+      "status": "open",
+      "evidence": []
+    },
+    {
+      "id": "G09",
+      "requirement": "Platform integration and CSP",
+      "status": "open",
+      "evidence": []
+    },
+    {
+      "id": "G10",
+      "requirement": "offline recovery and restore",
+      "status": "open",
+      "evidence": []
+    },
+    {
+      "id": "G11",
+      "requirement": "security accessibility performance",
+      "status": "open",
+      "evidence": []
+    },
+    {
+      "id": "G12",
+      "requirement": "Linux/hosted CI and release artifact",
+      "status": "blocked",
+      "evidence": []
+    },
+    {
+      "id": "G13",
+      "requirement": "independent acceptance",
+      "status": "open",
+      "evidence": []
+    },
+    {
+      "id": "G14",
+      "requirement": "founder release authorization",
+      "status": "open",
+      "evidence": []
+    }
+  ],
+  "rule": "No production readiness claim unless every required gate is verified at the exact release candidate and founder authorization recorded. Reported is not verified."
+}
