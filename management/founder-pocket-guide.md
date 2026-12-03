@@ -1,4 +1,6 @@
 # Founder pocket guide — draft, not yet operational
+Current safe guidance: read `founder-safety-pamphlet.txt`. The controls listed below are future requirements, not available buttons.
+
 Keep a printed copy beside your computer. The installed version must be generated and verified before release.
 | I need to… | What I do |
 |---|---|
