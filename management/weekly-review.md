@@ -1,0 +1,2 @@
+# Weekly review
+VISION: confirm approved posts, actual publication links, metrics availability, valid response counts, evidence limitations, unresolved account or website dependencies and next decisions. Track editorial, publishing and research operations separately. No staff assignment, paid promotion or field deployment.
