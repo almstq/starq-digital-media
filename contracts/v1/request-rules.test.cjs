@@ -16,5 +16,5 @@ for(const [n,q,expected] of [
 ])test(n,()=>assert.equal(validMetricsQuery(q),expected));
 const record={subject:'s',project:'p',expiresAt:2000,snapshotValid:true,authorized:true};
 for(const [n,r,s,p,expected] of [
- ['valid cursor',record,'s','p',200],['wrong subject',record,'other','p',404],['wrong project',record,'s','other',404],['unknown cursor',null,'s','p',404],['expired cursor',{...record,expiresAt:1000},'s','p',409],['invalidated snapshot',{...record,snapshotValid:false},'s','p',409],['revoked access',{...record,authorized:false},'s','p',404]
+ ['valid cursor',record,'s','p',200],['wrong subject',record,'other','p',404],['wrong project',record,'s','other',404],['unknown cursor',null,'s','p',404],['expired cursor',{...record,expiresAt:1000},'s','p',409],['invalidated snapshot',{...record,snapshotValid:false},'s','p',409],['revoked access',{...record,authorized:false},'s','p',404],['revoked expired cursor hides state',{...record,authorized:false,expiresAt:1000},'s','p',404]
 ])test(n,()=>assert.equal(cursorDisposition(r,s,p,1000),expected));
