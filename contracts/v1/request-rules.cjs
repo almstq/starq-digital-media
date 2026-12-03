@@ -17,7 +17,10 @@ function validMetricsQuery(q){
 // Not a token generator, cryptographic verifier, database or production permission check.
 function cursorDisposition(record,subject,project,now){
  if(!record||record.subject!==subject||record.project!==project||record.authorized!==true)return 404;
- if(!Number.isFinite(now)||!Number.isFinite(record.expiresAt)||record.expiresAt<=now||record.snapshotValid!==true)return 409;
+ const filter=record.filter;
+ const boundFilter=filter===null||(filter&&own(filter,'questionId')&&own(filter,'revision')&&validMetricsQuery(filter)&&!own(filter,'cursor')&&!own(filter,'limit'));
+ const snapshotId=record.snapshotId;
+ if(!Number.isFinite(now)||!Number.isFinite(record.expiresAt)||record.expiresAt<=now||record.snapshotValid!==true||!boundFilter||typeof snapshotId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(snapshotId)||typeof record.position!=='string'||record.position.length===0||record.position.length>1024)return 409;
  return 200;
 }
 module.exports={validMissing,validMetricsQuery,cursorDisposition};
