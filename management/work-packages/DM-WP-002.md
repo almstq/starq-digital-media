@@ -1,0 +1,2 @@
+# Digital operations foundation
+Inventory accounts, establish restricted credential references, baseline native analytics, configure content workflow and research question registry. Confirm free capabilities per platform. Deliver first approved content batch and reporting template. No automated publication or paid campaigns.
