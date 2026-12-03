@@ -95,7 +95,7 @@ VISION reported three Rust tests, two UI tests and a successful locked Windows b
 Founder-directed design and initial implementation by Adam (ChatGPT); local engineering, review and execution managed by VISION. SP/Platform, JARVIS, Codex, Claude, AG, Copilot and other authorized seats may contribute after allocation. One packet, exact base SHA, isolated work, scope, budget, independent review and traceable evidence. No continuous external operation implied. Collaboration history in [issue #1](https://github.com/almstq/starq-digital-media/issues/1), PR #2 and PR #3.
 
 ## Getting started
-Engineering is authorized. Read [START-HERE](START-HERE.md), [start order](engineering/START-ORDER.md), [execution state](engineering/EXECUTION-STATE.json) and [release playbook](engineering/RELEASE-PLAYBOOK.md). Adam approves technical scope and engineering gates; VISION manages local execution and evidence. Founder routes communication and retains sensitive business/release authority.
+Engineering is authorized. Read [START-HERE](START-HERE.md), [start order](engineering/START-ORDER.md), [execution state](engineering/EXECUTION-STATE.json) and [release playbook](engineering/RELEASE-PLAYBOOK.md). Adam approves technical scope and engineering gates; VISION manages local execution and evidence. Founder relays messages and retains sensitive business/release authority.
 
 ## Public boundary
 No credentials, private topology, identifiable responses or private account details in Git. Public visibility is not a license grant. Established engineering methods are reused; no worldwide novelty or record claim. [Security](SECURITY.md).
