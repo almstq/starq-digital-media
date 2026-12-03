@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "status": "candidate-reference-not-runtime",
+  "roles": {
+    "researcher": [
+      "project.read",
+      "question.read",
+      "question.draft",
+      "source.read",
+      "source.draft",
+      "import.preview",
+      "import.commit",
+      "job.read"
+    ],
+    "analyst": [
+      "project.read",
+      "question.read",
+      "source.read",
+      "job.read",
+      "analysis.request",
+      "finding.read",
+      "finding.draft",
+      "metric.read"
+    ],
+    "reviewer": [
+      "project.read",
+      "question.read",
+      "question.review",
+      "finding.read",
+      "finding.review",
+      "publication.read",
+      "publication.review",
+      "metric.read"
+    ],
+    "publisher": [
+      "project.read",
+      "publication.read",
+      "publication.draft",
+      "publication.publish"
+    ],
+    "administrator": [
+      "project.read",
+      "membership.manage",
+      "audit.read"
+    ],
+    "auditor": [
+      "project.read",
+      "audit.read",
+      "finding.read",
+      "metric.read"
+    ],
+    "collector": [
+      "project.read",
+      "source.read",
+      "import.preview",
+      "import.commit",
+      "job.read"
+    ],
+    "processor": [
+      "project.read",
+      "job.read",
+      "job.claim",
+      "job.complete",
+      "finding.draft"
+    ]
+  },
+  "machine_roles": [
+    "collector",
+    "processor"
+  ],
+  "human_only": [
+    "question.review",
+    "finding.review",
+    "publication.review",
+    "publication.publish",
+    "membership.manage"
+  ],
+  "approval_actions": [
+    "question.review",
+    "finding.review",
+    "publication.review"
+  ],
+  "restrictions": [
+    "verified identity context only",
+    "exact project membership",
+    "no union of human and machine roles",
+    "intersection of roles and token scopes",
+    "no self-review",
+    "publication requires approved exact revision and separate human authorization",
+    "membership changes require separate administrative authorization; no self-grant",
+    "default deny"
+  ]
+}
