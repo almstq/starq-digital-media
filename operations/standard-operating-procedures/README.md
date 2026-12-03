@@ -1,0 +1,2 @@
+# SOP
+Verify account and question; draft and review; obtain approval; publish organically; record URL and time; collect permitted aggregate analytics; validate response coding; report findings and limitations. Moderate harassment and remove exposed personal data where possible. No scraping private accounts or bypassing platform rules.
