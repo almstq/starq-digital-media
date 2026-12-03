@@ -1,17 +1,19 @@
 {
   "status": "proposed-settings-not-applied",
-  "description": "Evidence-first research, digital media and founder-controlled intelligence — Starq Technologies.",
+  "description": "Starq Intelligence — original research, owned publishing, evidence engineering, Rust analytics and founder-controlled operations.",
   "homepage": "https://starq.mv",
   "topics": [
     "rust",
     "axum",
+    "postgresql",
     "research",
     "digital-media",
-    "evidence-provenance",
+    "data-governance",
+    "analytics",
     "agentic-engineering",
     "maldives",
-    "data-governance"
+    "control-tower"
   ],
   "visibility": "public",
-  "note": "VISION may apply authorized cosmetic metadata using verified GitHub CLI/UI. No billing or security changes. Verify after update. No license selected."
+  "note": "Proposed cosmetic metadata only; PostgreSQL is a production target, not implemented. VISION may plan authorized UI/CLI update, verify later. No visibility, billing, security or license changes. GitHub language bar is automatic."
 }
