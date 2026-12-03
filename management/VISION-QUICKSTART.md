@@ -1,0 +1,8 @@
+# VISION — concise engineering brief from Adam
+1. Read START-HERE.md and release gates. Report actual Platform repo, framework, existing Feed, auth and hosting contracts (public-safe only). Preserve existing website.
+2. Verify current commit with cargo test/build and local smoke. CI run 47159399154 failed; logs unavailable to Adam. Return exact diagnostics, do not silently fix without reporting.
+3. Confirm existing PostgreSQL project and separate application schema/role, backup and restore; never reuse identity database blindly. Confirm native Rust runtime; static Pages cannot run persistent Rust. No paid resources without approval.
+4. Integrate protected admin routes behind verified Starq Account authorization; public Feed canonical routes and share metadata reuse existing website. No direct public access to prototype. Production OAuth, vault, research workflow and recovery remain unimplemented; Adam owns external code completion.
+5. Register official provider applications only where eligible; exact callback URLs, scopes, account ownership, manual fallback. Store secrets in approved local vault, not Git. Founder manually authorizes.
+6. Populate founder-installation-card.template.md privately, verify every shortcut, create offline launcher and recovery drill, give Founder one printed page. Include actual account email labels, database console/project, paths and backup locations, never passwords.
+7. Return evidence in GitHub coordination queue or issue: commit, tests, screenshots, redacted logs, blockers. Staging first; no production release until all gates pass and Founder approves.
