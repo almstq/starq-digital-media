@@ -13,5 +13,8 @@
   "external_engineering": "Adam",
   "next_gate": "SI-00 exact-candidate baseline verification and capacity check before implementation cells",
   "note": "Founder explicitly authorized engineering and subagents after VISION preparation report PR #4. This is a coordination record, not an enforcement boundary. No production, provider/account activation, spending or publication authorized.",
-  "service_scope": "Isolated local synthetic development/test services only, verified scope and capacity; no public exposure or production."
+  "service_scope": "Isolated local synthetic development/test services only, verified scope and capacity; no public exposure or production.",
+  "technical_approval": "Adam",
+  "local_execution": "VISION",
+  "founder_role": "Messenger for routine engineering; reserved business and production authority"
 }
