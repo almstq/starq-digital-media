@@ -5,7 +5,7 @@ An initiative of Starq Technologies, Maldives. A proposed evidence-first system 
 
 [Start here](START-HERE.md) · [Engineering command](engineering/SWARM-MASTER.md) · [Architecture](engineering/ENGINEERING-DESIGN.md) · [Work queue](engineering/WORK-PACKAGES.md) · [Audit](engineering/AUDIT-R2.md) · [Founder guide](management/founder-pocket-guide.md)
 
-> **Development preview — synthetic data only.** VISION reported a passing locked Windows Rust build and five tests on draft PR #2. Hosted Actions is restricted. Production identity, PostgreSQL, provider authorization, recovery and Platform integration are not implemented or accepted.
+> **Development preview — synthetic data only.** VISION reported a passing locked Windows Rust build and five tests on PR #2. PR #2 and Adam R2 PR #3 are now merged; combined candidate verification remains pending. Hosted Actions is restricted. Production identity, PostgreSQL, provider authorization, recovery and Platform integration are not implemented or accepted.
 
 ## The system
 ```mermaid
@@ -42,10 +42,13 @@ cargo build --release --locked --manifest-path prototype/intelligence/Cargo.toml
 cd prototype/intelligence
 cargo run --locked
 ```
-Open http://127.0.0.1:8787. Synthetic data only; never expose the prototype. Commands require the branch containing the lockfile and tests; do not assume main has them until reviewed merge.
+Open http://127.0.0.1:8787. Synthetic data only; never expose the prototype. The lockfile and tests are now on main. Verify the exact current commit before running.
 
 ## Engineering studio
 VISION manages local work cells; Adam contributes external design and review when invoked. SP/Platform, JARVIS, Codex, Claude, AG, Copilot and other available Starq seats may contribute within assigned scope. One work packet, one branch, one writer per overlapping scope, independent review and verified evidence. See [packet validation](engineering/PACKET-VALIDATION.md) and [release gates](engineering/RELEASE-GATES.json).
+
+## How this repository was built
+Founder-directed product design, architecture, documentation and initial software created with Adam (ChatGPT), followed by VISION's local engineering, regression tests and audit, then Adam's second-round design and implementation. GitHub records the collaboration in PRs #2 and #3. This is an AI-assisted engineering project, not a claim of autonomous production delivery.
 
 ## Public boundary
 No real credentials, account emails, private topology, raw responses or sensitive research in GitHub. Organic media only; no paid boosting, autonomous publication or physical operations without approval. No license grant implied by public visibility. [Security](SECURITY.md).
