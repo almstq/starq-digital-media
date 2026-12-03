@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "status": "proposed",
+  "public": {
+    "feed": "/feed",
+    "post": "/feed/:slug"
+  },
+  "protected": {
+    "home": "/admin/intelligence",
+    "social": "/admin/intelligence/social-accounts",
+    "founder": "/admin/intelligence/founder"
+  },
+  "service": {
+    "health": "/health",
+    "observations": "/observations",
+    "counts": "/counts",
+    "exposure": "private-only",
+    "auth": "required-before-production"
+  },
+  "features": {
+    "feed": false,
+    "oauth": false,
+    "recovery": false,
+    "productionAuth": false
+  },
+  "deployment": {
+    "productionAllowed": false,
+    "reason": "prototype and platform integration unverified"
+  }
+}
