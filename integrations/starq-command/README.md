@@ -1,0 +1,2 @@
+# Coordination
+VISION registers department and work packages in existing authorized management infrastructure. Keep internal paths, agent access and operational records restricted. Record evidence and blockers; no duplicate management system.
