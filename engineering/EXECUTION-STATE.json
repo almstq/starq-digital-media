@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "phase": "PREPARATION_ONLY",
+  "implementation_authorized": false,
+  "worker_launch_authorized": false,
+  "service_start_authorized": false,
+  "production_authorized": false,
+  "provider_activation_authorized": false,
+  "spend_authorized": false,
+  "baseline": "origin/main",
+  "coordination_issue": 1,
+  "manager": "VISION",
+  "external_engineering": "Adam",
+  "next_gate": "Founder explicit engineering start instruction",
+  "note": "Recorded founder direction for preparation only. This file is a coordination signal, not an enforced security boundary or substitute for authenticated authorization."
+}
