@@ -9,7 +9,7 @@
 
 </div>
 
-> **PREPARATION ONLY · Development prototype · Synthetic data only.** Engineering execution and production release are not authorized. This README describes the intended system and measurable ambitions, not an existing live service.
+> **ENGINEERING AUTHORIZED · Development prototype · Synthetic data only.** Local development and bounded subagents authorized; production release is not authorized. This README describes the intended system and measurable ambitions, not an existing live service.
 
 ## What is Starq Intelligence?
 An integrated system that transforms questions about society, technology and commerce into durable organizational knowledge. Starq asks useful questions, publishes through its own corporate Feed, distributes approved material across social channels, collects authorized evidence, calculates reproducible findings and uses them to design the next research initiative.
@@ -78,7 +78,7 @@ A protected workspace to visualize valid sessions, authorized reach by channel, 
 ## Engineering roadmap
 | Stage | Outcome |
 |---|---|
-| Preparation (current) | Verified local inventory, proposed assignments, readiness report; no execution |
+| Preparation (report received) | Verified local inventory, proposed assignments, readiness report; no execution |
 | Foundation | Baseline tests, question identity, API contracts and permissions |
 | Evidence engine | PostgreSQL isolation, ingestion, lineage, durable jobs and reproducible analytics |
 | Platform integration | Existing website, Feed, authenticated console, social controls |
@@ -95,7 +95,7 @@ VISION reported three Rust tests, two UI tests and a successful locked Windows b
 Founder-directed design and initial implementation by Adam (ChatGPT); local engineering, review and execution managed by VISION. SP/Platform, JARVIS, Codex, Claude, AG, Copilot and other authorized seats may contribute after allocation. One packet, exact base SHA, isolated work, scope, budget, independent review and traceable evidence. No continuous external operation implied. Collaboration history in [issue #1](https://github.com/almstq/starq-digital-media/issues/1), PR #2 and PR #3.
 
 ## Getting started
-**Do not launch engineering now.** Read [START-HERE](START-HERE.md), [preparation order](engineering/PREPARATION-ORDER.md), [execution state](engineering/EXECUTION-STATE.json) and [report template](engineering/PREP-REPORT.template.md). Later authorized development commands and release procedures are in the [release playbook](engineering/RELEASE-PLAYBOOK.md) and prototype README.
+Engineering is authorized. Read [START-HERE](START-HERE.md), [start order](engineering/START-ORDER.md), [execution state](engineering/EXECUTION-STATE.json) and [release playbook](engineering/RELEASE-PLAYBOOK.md). Adam approves technical scope and engineering gates; VISION manages local execution and evidence. Founder routes communication and retains sensitive business/release authority.
 
 ## Public boundary
 No credentials, private topology, identifiable responses or private account details in Git. Public visibility is not a license grant. Established engineering methods are reused; no worldwide novelty or record claim. [Security](SECURITY.md).
