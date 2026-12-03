@@ -1,0 +1,2 @@
+# Calendar
+Start extremely slowly. Proposed pilot: one question per week, adjusted after review. No fixed publication date until approved. Record question ID, platform, draft, approval, publication URL, date and measurement window.
