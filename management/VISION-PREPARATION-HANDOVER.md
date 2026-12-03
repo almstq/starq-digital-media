@@ -1,0 +1,12 @@
+# Adam → VISION — consolidated founder handover
+Current phase PREPARATION ONLY. Founder reports local repository synchronized to the earlier baseline; fetch latest documentation and compare SHA. Do not start implementation, tests, builds, agent workers, services, load tests or deployment.
+## Mission and completion
+Read README, docs/MASTER-BLUEPRINT.md, docs/COMPLETION-MATRIX.md, docs/SCALE-AND-CONTROL-TOWER.md, docs/TECHNOLOGY-REGISTER.md. Entire founder design conversation is the product scope, as synthesized in these records and the linked detailed specifications. Resolve any omissions or conflicts in a proposed plan. Completion is demonstrated by exact-candidate evidence across core requirements, not file count, scores or passing a prototype alone. Conditional research is separate approval. 
+## Engineering preparation
+Read engineering/PREPARATION-ORDER.md, EXECUTION-STATE.json, PREP-REPORT.template.md, AUDIT-TRACEABILITY.md, SWARM-MASTER.md, WORK-PACKAGES.md, RELEASE-GATES.json, RELEASE-PLAYBOOK.md, RESEARCH-EXPERIMENTS.md and prior ADAM-CONTINUATION. Inventory installed tools, verified resource headroom, quotas, permitted runtimes, local integration contracts, database and host readiness; no inference jobs or account actions. Draft allocation with owner/reviewer/backup, dependency order, path scope, budget, stop and test plan. Start with SI-00 only after explicit founder start. Do not assume all seats available.
+## Repository as archive
+Read archive/README.md and artifact register template. Inventory tracked assets and eligible local-only project artifacts, identify missing documents, diagrams, specs, scripts, synthetic fixtures, reports and test evidence. Preserve all public-safe project material, not just code. No blanket upload of private folders, real data, credentials or other studio source. For large files propose reproducible generation or approved storage. Document exclusions and public-safe references. No paid storage. Commit public-safe preparation report on separate branch and link SHA to issue #1. No merge/start.
+## Founder
+Plan verified private installation card, offline recovery and plain-language pocket guide. No placeholders represented as operational. No private paths/account details in public Git.
+## Final stop
+Return READY FOR AUTHORIZATION or BLOCKED FOR AUTHORIZATION, exact SHA, verified inventory, unresolved issues, proposed work packets, scope coverage and first action after explicit start. Stop. Do not launch engineering.
