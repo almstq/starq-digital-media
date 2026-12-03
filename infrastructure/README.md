@@ -1,0 +1,2 @@
+# Infrastructure
+Use existing free resources first. Public GitHub stores documentation and safe templates only. Restricted response storage, credentials, access control, retention and backups require approved existing services. No new paid service or public database deployment authorized.
