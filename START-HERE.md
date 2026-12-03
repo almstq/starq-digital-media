@@ -1,5 +1,5 @@
 # Start here — Starq Intelligence
-Status: synthetic local prototype; production NOT READY. Read README, AGENTS, engineering/AUDIT-R2.md, engineering/SWARM-MASTER.md, engineering/WORK-PACKAGES.md and engineering/RELEASE-PLAYBOOK.md. Review VISION draft PR #2 and Adam's R2 branch in dependency order; do not assume changes on main. Coordination issue #1. VISION reported Windows locked tests/build passed; hosted CI account restriction, independent acceptance pending.
+Status: synthetic local prototype; production NOT READY. Read README, AGENTS, engineering/AUDIT-R2.md, engineering/SWARM-MASTER.md, engineering/WORK-PACKAGES.md and engineering/RELEASE-PLAYBOOK.md. VISION PR #2 and Adam R2 PR #3 are merged into main. Start from the current main commit; independently verify the combined candidate before allocating implementation cells. Coordination issue #1. VISION reported Windows locked tests/build passed on its earlier candidate; combined candidate tests remain pending; hosted CI account restriction, independent acceptance pending.
 ## Source
 prototype/intelligence; scripts/check-packet.cjs; engineering/examples/work-packet.json.
 ## Product
