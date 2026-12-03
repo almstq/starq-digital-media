@@ -1,0 +1,2 @@
+# Content workflow
+Question bank -> platform-specific draft -> research and brand review -> Founder approval -> organic publication -> capture metrics -> aggregate findings -> follow-up. Facebook community discussion; LinkedIn professional questions; Instagram visual stories; TikTok short videos; X concise discussion; YouTube if appropriate. Use only verified existing accounts. No boosting or artificial engagement.
