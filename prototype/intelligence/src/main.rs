@@ -26,7 +26,7 @@ async fn ingest(State(db):State<SqlitePool>,Json(o):Json<Observation>)->Result<(
 async fn counts(State(db):State<SqlitePool>)->Result<Json<Vec<Count>>,ApiError>{
  Ok(Json(sqlx::query_as("SELECT question,answer,COUNT(*) AS count FROM observations GROUP BY question,answer ORDER BY question,answer LIMIT 1000").fetch_all(&db).await.map_err(db_error)?))
 }
-fn app(db:SqlitePool)->Router{Router::new().route("/",get(||async{Html(include_str!("../ui/index.html"))})).route("/health",get(||async{"ok"})).route("/observations",post(ingest)).route("/counts",get(counts)).with_state(db)}
+fn app(db:SqlitePool)->Router{Router::new().route("/",get(||async{Html(include_str!("../ui/index.html"))})).route("/social-accounts",get(||async{Html(include_str!("../ui/social-accounts.html"))})).route("/health",get(||async{"ok"})).route("/observations",post(ingest)).route("/counts",get(counts)).with_state(db)}
 #[tokio::main]
 async fn main()->Result<(),Box<dyn std::error::Error>>{
  let db=init("sqlite://intelligence.db?mode=rwc").await?;
