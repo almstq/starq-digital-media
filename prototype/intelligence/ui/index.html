@@ -1,8 +1,46 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Starq Intelligence</title><style>
 :root{color-scheme:dark;--bg:#10141b;--surface:#191f29;--text:#e8edf5;--muted:#aab7c8;--accent:#8baeff;--border:#394454}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}header{padding:16px 24px;border-bottom:1px solid var(--border);font-weight:700}main{max-width:1100px;margin:auto;padding:24px;display:grid;grid-template-columns:1fr 1.4fr;gap:24px}section{background:var(--surface);padding:24px;border:1px solid var(--border);border-radius:12px}h1,h2{margin-top:0}label{display:block;margin:12px 0}input,button{font:inherit;width:100%;min-height:44px;border-radius:8px;padding:8px 12px;border:1px solid var(--border);background:var(--bg);color:var(--text)}button{background:var(--accent);color:var(--bg);font-weight:600;cursor:pointer} :focus-visible{outline:2px solid var(--accent);outline-offset:2px}p,small{color:var(--muted)}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:12px 6px;border-bottom:1px solid var(--border);overflow-wrap:anywhere} @media(max-width:760px){main{grid-template-columns:1fr;padding:12px}} </style>
-<header>STARQ / Intelligence · <a style="color:#8baeff" href="/social-accounts">Social accounts</a></header><main><section><h1>Evidence intake</h1><p>Local prototype · synthetic data only</p><form id="form"><label>Source<input name="source" required maxlength="256"></label><label>External key<input name="external_key" required maxlength="256"></label><label>Question<input name="question" required maxlength="256"></label><label>Answer (blank = missing)<input name="answer" maxlength="4096"></label><button>Record observation</button></form><p id="status" role="status"></p></section><section><h2>Research counts</h2><p>Grouped observations, not population estimates.</p><button id="refresh">Refresh counts</button><p id="readstatus" role="status"></p><table><thead><tr><th>Question</th><th>Answer</th><th>Count</th></tr></thead><tbody id="rows"></tbody></table></section></main><script>
+<header>STARQ / Intelligence · <a style="color:#8baeff" href="/social-accounts">Social accounts</a></header><main><section><h1>Evidence intake</h1><p>Local prototype · synthetic data only</p><form id="form"><label>Source<input name="source" required maxlength="256"></label><label>External key<input name="external_key" required maxlength="256"></label><label>Question<input name="question" required maxlength="256"></label><label>Answer (blank = missing)<input name="answer" maxlength="4096"></label><button>Record observation</button></form><p id="status" role="status"></p></section><section><h2>Research counts</h2><p>Grouped observations, not population estimates.</p><label>Exact question filter (optional)<input id="question-filter" maxlength="256" placeholder="All questions"></label><button id="refresh" type="button">Start fresh snapshot</button><p id="readstatus" role="status"></p><div style="display:flex;gap:8px"><button id="previous" type="button" disabled>Previous page</button><button id="next" type="button" disabled>Next page</button></div><table><thead><tr><th>Question</th><th>Answer</th><th>Count</th></tr></thead><tbody id="rows"></tbody></table></section></main><script>
+
 const form=document.querySelector('#form'),statusEl=document.querySelector('#status'),rows=document.querySelector('#rows'),readstatus=document.querySelector('#readstatus');
-let refreshVersion=0;
-async function refresh(){const version=++refreshVersion;rows.replaceChildren();readstatus.textContent='Loading counts…';try{const r=await fetch('/counts');if(r.status===422)throw Error('Unable to load counts: more than 1,000 groups. No partial results shown. Filtering is not available in this prototype.');if(!r.ok)throw Error('Unable to load counts');const data=await r.json();if(version!==refreshVersion)return;rows.replaceChildren();for(const item of data){const tr=document.createElement('tr');for(const v of [item.question,item.answer??'Missing',item.count]){const td=document.createElement('td');td.textContent=v;tr.append(td)}rows.append(tr)}readstatus.textContent=data.length?`Showing ${data.length} complete groups. (Prototype limit: 1,000.)`:'No observations collected.'}catch(e){if(version!==refreshVersion)return;rows.replaceChildren();readstatus.textContent=e.message}}
-form.addEventListener('submit',async e=>{e.preventDefault();const button=form.querySelector('button');button.disabled=true;try{const body=Object.fromEntries(new FormData(form));body.answer=body.answer===''?null:body.answer;const r=await fetch('/observations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error(await r.text());const result=await r.json();statusEl.textContent=result.inserted?'Observation recorded.':'Duplicate ignored.';await refresh()}catch(e){statusEl.textContent=e.message}finally{button.disabled=false}});document.querySelector('#refresh').addEventListener('click',refresh);refresh();
+const filter=document.querySelector('#question-filter'),prev=document.querySelector('#previous'),next=document.querySelector('#next');
+const pageSize=50;
+let refreshVersion=0, current=null;
+function disablePages(){prev.disabled=true;next.disabled=true;}
+async function refresh(pageOffset=0,keepSnapshot=false){
+  const version=++refreshVersion;
+  const prior=keepSnapshot?current:null;
+  if(keepSnapshot&&!prior)return;
+  const question=prior?prior.question:filter.value;
+  rows.replaceChildren();disablePages();current=null;readstatus.textContent='Loading counts…';
+  try{
+    let url='/counts/page?limit='+pageSize+'&offset='+pageOffset;
+    if(question!=='')url+='&question='+encodeURIComponent(question);
+    if(prior)url+='&snapshot='+prior.snapshot;
+    const r=await fetch(url);
+    if(r.status===422)throw Error('Invalid filter or snapshot. No partial results shown. Start a fresh snapshot.');
+    if(!r.ok)throw Error('Unable to load counts');
+    const data=await r.json();
+    if(version!==refreshVersion)return;
+    if(!data||!Array.isArray(data.items)||!Number.isSafeInteger(data.snapshot)||data.snapshot<0||data.offset!==pageOffset||!Number.isSafeInteger(data.total_groups)||data.total_groups<0||!Number.isSafeInteger(data.total_observations)||data.total_observations<data.total_groups||data.items.length!==Math.min(pageSize,Math.max(0,data.total_groups-pageOffset))||(data.next_offset!==(pageOffset+data.items.length<data.total_groups?pageOffset+data.items.length:null))||(prior&&data.snapshot!==prior.snapshot))throw Error('Invalid counts response');
+    for(const item of data.items){
+      if(typeof item.question!=='string'||!(item.answer===null||typeof item.answer==='string')||!Number.isSafeInteger(item.count)||item.count<1)throw Error('Invalid counts row');
+      const tr=document.createElement('tr');
+      for(const v of [item.question,item.answer===null?'Missing':item.answer===''?'(empty answer)':item.answer,item.count]){const td=document.createElement('td');td.textContent=v;tr.append(td);}
+      rows.append(tr);
+    }
+    current={snapshot:data.snapshot,question,offset:pageOffset,nextOffset:data.next_offset};
+    prev.disabled=pageOffset===0;next.disabled=data.next_offset===null;
+    readstatus.textContent=data.total_groups?'Groups '+(pageOffset+1)+'–'+(pageOffset+data.items.length)+' of '+data.total_groups+' · '+data.total_observations+' observations · synthetic snapshot '+data.snapshot:'No observations for this filter.';
+  }catch(e){
+    if(version!==refreshVersion)return;
+    current=null;rows.replaceChildren();disablePages();readstatus.textContent=e.message;
+  }
+}
+form.addEventListener('submit',async e=>{e.preventDefault();const button=form.querySelector('button');button.disabled=true;try{const body=Object.fromEntries(new FormData(form));body.answer=body.answer===''?null:body.answer;const r=await fetch('/observations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error(await r.text());const result=await r.json();statusEl.textContent=result.inserted?'Observation recorded.':'Duplicate ignored.';await refresh()}catch(e){statusEl.textContent=e.message}finally{button.disabled=false}});
+document.querySelector('#refresh').addEventListener('click',()=>refresh());
+prev.addEventListener('click',()=>{if(current&&current.offset>0)refresh(Math.max(0,current.offset-pageSize),true);});
+next.addEventListener('click',()=>{if(current&&current.nextOffset!==null)refresh(current.nextOffset,true);});
+filter.addEventListener('input',()=>{++refreshVersion;current=null;rows.replaceChildren();disablePages();readstatus.textContent='Filter changed. Start a fresh snapshot.';});
+refresh();
 </script></html>
