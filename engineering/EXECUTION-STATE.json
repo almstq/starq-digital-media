@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "phase": "PREPARATION_ONLY",
-  "implementation_authorized": false,
-  "worker_launch_authorized": false,
-  "service_start_authorized": false,
+  "phase": "ENGINEERING_AUTHORIZED",
+  "implementation_authorized": true,
+  "worker_launch_authorized": true,
+  "service_start_authorized": true,
   "production_authorized": false,
   "provider_activation_authorized": false,
   "spend_authorized": false,
@@ -11,6 +11,7 @@
   "coordination_issue": 1,
   "manager": "VISION",
   "external_engineering": "Adam",
-  "next_gate": "Founder explicit engineering start instruction",
-  "note": "Recorded founder direction for preparation only. This file is a coordination signal, not an enforced security boundary or substitute for authenticated authorization."
+  "next_gate": "SI-00 exact-candidate baseline verification and capacity check before implementation cells",
+  "note": "Founder explicitly authorized engineering and subagents after VISION preparation report PR #4. This is a coordination record, not an enforcement boundary. No production, provider/account activation, spending or publication authorized.",
+  "service_scope": "Isolated local synthetic development/test services only, verified scope and capacity; no public exposure or production."
 }
