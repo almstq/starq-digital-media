@@ -1,2 +1,2 @@
 # Calendar
-Start extremely slowly. Proposed pilot: one question per week, adjusted after review. No fixed publication date until approved. Record question ID, platform, draft, approval, publication URL, date and measurement window.
+Start slowly. Conservative default: one question per week. The eight-post, two-per-week pilot is a proposed alternative, not an approved cadence; defer extra posts unless editorial/founder approval and review capacity support them. No fixed publication date until approved. Record immutable question ID and revision, platform, draft, approval, publication URL, date and measurement window. See research/question-registry.json for mappings.
