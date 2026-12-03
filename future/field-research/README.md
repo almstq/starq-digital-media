@@ -1,0 +1,2 @@
+# Parked strategic objective
+Independent branded Starq team, structured voluntary public interviews after applicable public-space and filming authorization. Uniforms, identification, cameras and questionnaires are future requirements. Own media channels only; no TVM airtime requested. No launch date, staffing, procurement or government correspondence authorized now.
