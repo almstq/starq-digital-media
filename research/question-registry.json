@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "publication_authorized": false,
+  "note": "Historical master wording and exact draft pilot copy retained. ID plus revision is immutable. Null response schema is explicitly not ready for collection; never pool revisions by default.",
+  "questions": [
+    {
+      "id": "AI-001",
+      "revision": 1,
+      "domain": "AI adoption",
+      "wording": "Have you used an AI tool in the last 30 days?",
+      "status": "draft",
+      "origin": "master-questionnaire",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "AI-002",
+      "revision": 1,
+      "domain": "AI adoption",
+      "wording": "Which AI tools did you use in the last seven days?",
+      "status": "draft",
+      "origin": "master-questionnaire",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "AI-003",
+      "revision": 1,
+      "domain": "AI adoption",
+      "wording": "How often do you use AI for work, study or personal tasks?",
+      "status": "draft",
+      "origin": "master-questionnaire",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "AI-004",
+      "revision": 1,
+      "domain": "AI adoption",
+      "wording": "Have you used coding agents, APIs or persistent agents in the last 30 days?",
+      "status": "draft",
+      "origin": "master-questionnaire",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "HC-001",
+      "revision": 1,
+      "domain": "Pharmacy",
+      "wording": "On your most recent prescription, how many pharmacies did you visit?",
+      "status": "draft",
+      "origin": "master-questionnaire",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "HC-002",
+      "revision": 1,
+      "domain": "Pharmacy",
+      "wording": "Were you able to obtain all prescribed items?",
+      "status": "draft",
+      "origin": "master-questionnaire",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "CD-001",
+      "revision": 1,
+      "domain": "Commerce",
+      "wording": "How much time did your last product search take?",
+      "status": "draft",
+      "origin": "master-questionnaire",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "CD-002",
+      "revision": 1,
+      "domain": "Commerce",
+      "wording": "Which channels did you use to check stock?",
+      "status": "draft",
+      "origin": "master-questionnaire",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "BK-001",
+      "revision": 1,
+      "domain": "Banking",
+      "wording": "In the last 30 days, did an international card payment fail?",
+      "status": "draft",
+      "origin": "master-questionnaire",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "UM-001",
+      "revision": 1,
+      "domain": "Mobility",
+      "wording": "What difficulties, if any, did you encounter on your last walking trip?",
+      "status": "draft",
+      "origin": "master-questionnaire",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "ED-001",
+      "revision": 1,
+      "domain": "Education",
+      "wording": "How often did you use AI for study in the last seven days?",
+      "status": "draft",
+      "origin": "master-questionnaire",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "BO-001",
+      "revision": 1,
+      "domain": "Business",
+      "wording": "Do you maintain separate shop and online catalogues?",
+      "status": "draft",
+      "origin": "master-questionnaire",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "AI-005",
+      "revision": 1,
+      "domain": "AI adoption",
+      "wording": "How often do you use AI in everyday life? A) Never B) Occasionally C) Several days a week D) Every day. Whether it is for work, study or simply asking questions, we would like to hear from you. Share your answer below if you wish. Starq is exploring how technology fits into everyday life in the Maldives.",
+      "status": "draft",
+      "origin": "2026-12-pilot",
+      "research_note": "Self-reported frequency; one answer per participant where distinguishable; denominator valid answers. LinkedIn: same question, invite professional context.",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "AI-006",
+      "revision": 1,
+      "domain": "AI adoption",
+      "wording": "What do you mainly use AI for? A) Work B) Study C) Everyday questions D) Creative projects E) Something else F) I do not use AI. You can choose more than one of A–E. What has been most useful to you?",
+      "status": "draft",
+      "origin": "2026-12-pilot",
+      "research_note": "Multiple response; count respondents and selections separately.",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "CD-001",
+      "revision": 2,
+      "domain": "Commerce",
+      "wording": "Think about the last time you looked for a product in Greater Malé. How long did it take to find it? A) Under 15 minutes B) 15–59 minutes C) 1–2 hours D) More than 2 hours E) I did not find it F) Not applicable. We are interested in your actual experience.",
+      "status": "draft",
+      "origin": "2026-12-pilot",
+      "research_note": "Last search, time bands; report non-find separately.",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "CD-003",
+      "revision": 1,
+      "domain": "Commerce",
+      "wording": "Before visiting a shop, how do you usually check whether an item is available? A) Call B) Message C) Search online D) Visit directly E) Ask someone F) Other. Choose all that apply. What works best for you?",
+      "status": "draft",
+      "origin": "2026-12-pilot",
+      "research_note": "Multi-select channels; optional qualitative explanation.",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "HC-001",
+      "revision": 2,
+      "domain": "Pharmacy",
+      "wording": "Thinking about your most recent prescription, how many pharmacies did you visit to try to obtain the prescribed items? A) None B) One C) Two D) Three E) Four or more F) Not applicable. Please do not share medication names, prescriptions or personal medical information.",
+      "status": "draft",
+      "origin": "2026-12-pilot",
+      "research_note": "Visit count; not a measure of clinical outcomes.",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "HC-002",
+      "revision": 2,
+      "domain": "Pharmacy",
+      "wording": "On your most recent prescription, were you able to obtain all the prescribed items? A) Yes B) Some only C) None D) Not applicable E) Prefer not to answer. Please keep your response general and do not share medical details.",
+      "status": "draft",
+      "origin": "2026-12-pilot",
+      "research_note": "Self-reported fulfilment; no health identifiers.",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "BK-002",
+      "revision": 1,
+      "domain": "Banking",
+      "wording": "In the past 30 days, have you attempted an international online card payment that did not go through? A) Yes B) No C) I did not attempt one D) Prefer not to answer. Please do not share card numbers, bank details or screenshots containing personal information.",
+      "status": "draft",
+      "origin": "2026-12-pilot",
+      "research_note": "Separate non-attempters; do not infer cause.",
+      "response_schema": null,
+      "method_status": "requires-review"
+    },
+    {
+      "id": "BO-002",
+      "revision": 1,
+      "domain": "Business",
+      "wording": "For business owners and retail staff: do you maintain your shop inventory and online product catalogue separately? A) Yes B) No, they are connected C) We do not have an online catalogue D) Not sure E) Not applicable. What is the most time-consuming part of keeping product information up to date?",
+      "status": "draft",
+      "origin": "2026-12-pilot",
+      "research_note": "Business respondents only; distinguish catalogue absence from integration.",
+      "response_schema": null,
+      "method_status": "requires-review"
+    }
+  ],
+  "calendar_mapping": [
+    {
+      "date": "2026-12-07",
+      "previous_id": "AI-001",
+      "id": "AI-005",
+      "revision": 1,
+      "rationale": "Frequency is not 30-day adoption."
+    },
+    {
+      "date": "2026-12-10",
+      "previous_id": "AI-003",
+      "id": "AI-006",
+      "revision": 1,
+      "rationale": "Use cases are not frequency."
+    },
+    {
+      "date": "2026-12-14",
+      "previous_id": "CD-001",
+      "id": "CD-001",
+      "revision": 2,
+      "rationale": "Greater Malé and non-find response explicitly specified; do not pool revisions."
+    },
+    {
+      "date": "2026-12-17",
+      "previous_id": "CD-002",
+      "id": "CD-003",
+      "revision": 1,
+      "rationale": "Usual previsit channels differ from channels used in an actual search."
+    },
+    {
+      "date": "2026-12-21",
+      "previous_id": "HC-001",
+      "id": "HC-001",
+      "revision": 2,
+      "rationale": "Pilot response bands and non-applicability specified."
+    },
+    {
+      "date": "2026-12-24",
+      "previous_id": "HC-002",
+      "id": "HC-002",
+      "revision": 2,
+      "rationale": "Pilot response options and non-applicability specified."
+    },
+    {
+      "date": "2026-12-28",
+      "previous_id": "BK-001",
+      "id": "BK-002",
+      "revision": 1,
+      "rationale": "International online card attempts narrower than all international card payments."
+    },
+    {
+      "date": "2026-12-31",
+      "previous_id": "BO-001",
+      "id": "BO-002",
+      "revision": 1,
+      "rationale": "Inventory-to-catalogue integration differs from maintaining two catalogues."
+    }
+  ]
+}

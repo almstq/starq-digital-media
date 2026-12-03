@@ -1,0 +1,21 @@
+# Adam — SI-01 / SI-02 engineering candidate
+Baseline 7e60554e5ee8ca44272971db26832e24ca2b2055. VISION's SI-00 exact-candidate local evidence accepted for development: 3 Rust, 5 UI, 13 packet tests, locked release build and diff check passed (issue #1 comment 7387995341). Linux/hosted CI remains unverified/restricted. No production authorization. This candidate changes the baseline; prior test results are historical.
+## SI-01
+Preserved original 12 master candidates and 8 pilot instruments, 20 unique immutable ID/revision records in research/question-registry.json. Corrected calendar references and distinguished one-post/week default from unapproved two-post/week alternative. AI-001 remains adoption, AI-003 remains frequency; new pilot constructs separated, related instrument variations versioned. Exact pilot text retained. All instruments draft, response schemas and methods still require review. No guessing/migrating historical free text. Project-scoped question FK enforcement and actual data migration deferred to SI-03/05.
+## SI-02
+Added GET /counts/page?limit=50&offset=0&question=Q&snapshot=123 (question and snapshot optional at first page). Snapshot rowid high-water mark; stable under append-only synthetic data, NOT production MVCC/signed snapshot or durable cursor. Response includes snapshot, offset, total_groups, total_observations, next_offset, items. Limits 1..100, rejects negative/out-of-range snapshot/offset, requires snapshot for subsequent page, exact text filter; null distinct from empty. Old /counts preserved as compatibility endpoint with explicit overflow refusal. UI shows complete totals and page range, preserves snapshot/filter while navigating, invalidates on filter changes, rejects malformed responses, clears on error/loading and ignores stale responses. Snapshot refresh includes new data. OFFSET prototype only; production stable project-scoped materialized snapshots/keyset paging, retention/deletion invalidation and performance remain SI-07.
+## Evidence
+Adam externally executed exact committed research and UI test bodies with minimal Node API shims in V8: 4/4 research, 8/8 UI. NOT native Node CLI or browser execution. Separate Python SQLite 3.46.1 exercise of equivalent committed SQL: 1001 ordered groups across pages, append isolation, refreshed totals, null vs empty, unmatched filter passed. Not Rust/Axum execution. Cargo not available externally. Two new Rust tests are committed but not executed. Hosted workflow is expanded for future CI, account restriction unresolved; do not retry. No real data or service launched.
+## Independent VISION acceptance
+Fetch branch, check exact SHA and diff. Review the semantic mapping, not only IDs. Run from root:
+- cargo test --locked --manifest-path prototype/intelligence/Cargo.toml (expected 5 tests)
+- node --test prototype/intelligence/tests/ui.test.cjs (expected 8)
+- node --test research/tests/question-registry.test.cjs (expected 5)
+- node --test scripts/check-packet.test.cjs (expected 13)
+- cargo build --release --locked --manifest-path prototype/intelligence/Cargo.toml
+- git diff --check
+- If resources permit, isolated localhost synthetic browser smoke: filter, empty results, next/previous, append while paging, new snapshot, missing/empty, failure, keyboard/mobile; stop only test service afterwards. If unavailable report blocker, do not claim browser pass.
+Use one bounded reviewer/subagent only when capacity supports it. Do not activate multiple seats given last observed quota/RAM. Merge after independent verification and architectural acceptance, preserve all history; no production. If defect found report exact reproduction or fix in scoped follow-up. SI-03 may be planned; don't claim SI-01/02 complete before review.
+
+## VISION review and corrective revision
+Exact earlier head 13b65f49d74da1c41dec7573e51f8cfdaf993b13: Rust 5/5, release build, UI 8/8 and packet 13/13 passed; registry 3/4 due CRLF heading parsing; diff check flagged two trailing spaces. Independent semantic review found no mapping defect. Snapshot review confirmed append-only limitations; reported offset overflow was not reproduced. Adam normalized parsing only (preserving source wording), added LF/CRLF coverage and removed trailing spaces. Revised exact head requires verification. See issue #1 comments 7388791836 and 7388805760.
