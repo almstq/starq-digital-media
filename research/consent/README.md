@@ -1,0 +1,2 @@
+# Consent
+Explain research purpose and voluntary participation. Avoid collecting unnecessary identifiers. Separate consent for research from consent to publish identifiable footage. Provide contact and withdrawal process where feasible. Future field protocols require separate review before activation.
