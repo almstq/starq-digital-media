@@ -1,0 +1,2 @@
+# Charter
+Starq Digital Media is a Starq Technologies sub-department for organic brand development and original societal research. Use engaging questions to gather voluntary responses, publish aggregate findings and build public familiarity. Existing resources only. Founder retains approval authority; VISION coordinates; staffing deferred. Future field research is undated and not active.
