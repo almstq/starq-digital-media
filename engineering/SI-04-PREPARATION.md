@@ -1,0 +1,12 @@
+# SI-04 preparation — database acceptance design, not an applied migration
+Dependencies: SI-01 and SI-03 independent acceptance first. No DB provisioned, no production access, no migration applied. 
+## Migration order
+1. Verify actual PostgreSQL version, approved host, isolated disposable database and migration/runtime roles; no shared product credentials. Runtime role must not own tables, inherit an owner role, have BYPASSRLS or be superuser. 
+2. Create dedicated schema, projects, memberships, question revisions, sources and publication revisions. Project keys composite in all child foreign keys. Establish RLS before any runtime grants; deny by default. 
+3. Add batches, observation identities, corrections and consent reference; approved source and exact instrument required. Immutable question content and unique project/source/external key. Deletion/withdrawal policy designed jointly with SI-05; do not pretend append-only eliminates obligations.
+4. Implement transaction-local trusted project context only after verified service authorization. No user-supplied SET or arbitrary SQL. RLS with USING and WITH CHECK, FORCE RLS where appropriate, reset pooled state via transaction completion; no policy relying on client-supplied identity. Do not trust arbitrary session settings if client gets SQL access. Separate migration role and grants, test absence of inherited roles.
+5. Exercise roll-forward, restore and downgrade compatibility on disposable synthetic environment. No destructive rollback of user data.
+## Required test matrix
+Two projects, distinct principals, service and migration roles, unknown context, cross-project reads/writes and FKs, invalid revision, duplicate source key, transaction rollback, pooled A->B->no context, attempted direct access and role escalation, backup restoration in isolated target, exact schema/checksum and no live data. Assert expected SQLSTATE and zero unauthorized rows. Record actual host/version, redacted role properties, commands, exit codes and exact candidate. A successful SQLite build does not verify PostgreSQL.
+## Capacity
+Reuse approved existing resources only; local resource headroom and installed PostgreSQL availability unknown. If no disposable isolated target is available, produce a reviewed migration plan and report blocker. Do not create paid cloud instances, change existing account/security settings or run migrations on Starq Account/other projects.
