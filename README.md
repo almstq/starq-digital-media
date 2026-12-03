@@ -1,14 +1,51 @@
-# Starq Digital Media
+# STARQ Intelligence
+**Digital Media · Evidence Engineering · Founder Control**
 
-An initiative of Starq Technologies to develop organic digital engagement and evidence-based understanding of everyday life in the Maldives.
+An initiative of Starq Technologies, Maldives. A proposed evidence-first system for original research, owned publishing, controlled social authorization and resilient organizational operations.
 
-## Current scope
-Social media only: research questions, accessible content, voluntary responses, aggregate findings and organic analytics. No paid boosting. No physical operations or staffing appointments at this stage.
+[Start here](START-HERE.md) · [Engineering command](engineering/SWARM-MASTER.md) · [Architecture](engineering/ENGINEERING-DESIGN.md) · [Work queue](engineering/WORK-PACKAGES.md) · [Audit](engineering/AUDIT-R2.md) · [Founder guide](management/founder-pocket-guide.md)
 
-## Roadmap
-Begin with existing social accounts and corporate website links. Develop a reusable research questionnaire, content workflow and measurement methodology. Future field research is an undated strategic objective, subject to separate authorization and consent procedures; no broadcaster distribution is planned.
+> **Development preview — synthetic data only.** VISION reported a passing locked Windows Rust build and five tests on draft PR #2. Hosted Actions is restricted. Production identity, PostgreSQL, provider authorization, recovery and Platform integration are not implemented or accepted.
 
-## Repository boundaries
-This repository is public by founder direction. Only public-safe plans, templates, schemas and aggregate publication-ready findings belong here. Credentials, internal access details, raw responses, identifiable recordings and private management records must remain in approved restricted storage.
+## The system
+```mermaid
+flowchart LR
+  Q[Research question] --> F[Approved Starq Feed]
+  F --> S[Authorized collection]
+  S --> E[Evidence and provenance]
+  E --> A[Reviewed analytics]
+  A --> K[Findings]
+  K --> Q
+  C[Founder control] -. authority .-> F
+  C -. recovery .-> E
+  I[Starq Account] -. identity .-> C
+```
+The architecture is a target, not a depiction of current deployed features. Public website remains starq.mv; the protected console reuses its verified identity and hosting boundary. No duplicate corporate website.
 
-See `management/vision-handover.md` for initialization tasks and `research/master-questionnaire.md` for the initial question bank.
+## Engineering status
+| Capability | Evidence state |
+|---|---|
+| Local Rust/SQLite prototype, manual social shortcuts | Implemented; candidate tests reported |
+| Research identity, batch lineage, analytics | Prototype / planned |
+| PostgreSQL, verified auth, social OAuth/vault | Open release blockers |
+| Founder offline stop/recovery | Designed; not operational |
+| Disciplined swarm packet checker | Source + core test evidence; local CLI pending |
+| Platform and production release | Not authorized |
+
+## Quick start (development only)
+Use an isolated checkout of the reviewed candidate. Install verified Rust and Node prerequisites via VISION, then from repository root:
+```sh
+cargo test --locked --manifest-path prototype/intelligence/Cargo.toml
+node --test prototype/intelligence/tests/ui.test.cjs
+node --test scripts/check-packet.test.cjs
+cargo build --release --locked --manifest-path prototype/intelligence/Cargo.toml
+cd prototype/intelligence
+cargo run --locked
+```
+Open http://127.0.0.1:8787. Synthetic data only; never expose the prototype. Commands require the branch containing the lockfile and tests; do not assume main has them until reviewed merge.
+
+## Engineering studio
+VISION manages local work cells; Adam contributes external design and review when invoked. SP/Platform, JARVIS, Codex, Claude, AG, Copilot and other available Starq seats may contribute within assigned scope. One work packet, one branch, one writer per overlapping scope, independent review and verified evidence. See [packet validation](engineering/PACKET-VALIDATION.md) and [release gates](engineering/RELEASE-GATES.json).
+
+## Public boundary
+No real credentials, account emails, private topology, raw responses or sensitive research in GitHub. Organic media only; no paid boosting, autonomous publication or physical operations without approval. No license grant implied by public visibility. [Security](SECURITY.md).

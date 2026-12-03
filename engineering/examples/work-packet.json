@@ -1,0 +1,24 @@
+{
+  "id": "SI-02",
+  "base_sha": "0000000000000000000000000000000000000000",
+  "owner": "implementation-seat",
+  "reviewer": "review-seat",
+  "dependencies": [
+    "SI-00"
+  ],
+  "budget_minutes": 30,
+  "objective": "Improve counts error UX",
+  "allowed_paths": [
+    "prototype/intelligence/ui/index.html",
+    "prototype/intelligence/tests/"
+  ],
+  "acceptance": [
+    "Current failed refresh clears previous rows"
+  ],
+  "test_commands": [
+    "node --test prototype/intelligence/tests/ui.test.cjs"
+  ],
+  "stop_condition": "Stop if backend changes are required",
+  "rollback": "Revert reviewed patch",
+  "note": "Illustrative only; replace base_sha with actual approved commit before use."
+}

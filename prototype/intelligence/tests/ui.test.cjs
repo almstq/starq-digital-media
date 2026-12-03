@@ -48,3 +48,37 @@ test('older refresh cannot overwrite newer successful counts', async () => {
   await settle();
   assert.equal(h.elements.get('#rows').children[0].children[0].textContent, 'newer');
 });
+
+test('overflow displays explicit limitation without partial rows', async () => {
+  const h = harness();
+  h.pending.shift()(success('previous'));
+  await settle();
+  const refresh = h.refresh();
+  assert.equal(h.elements.get('#rows').children.length, 0);
+  assert.match(h.elements.get('#readstatus').textContent, /Loading counts/);
+  h.pending.shift()({ok:false,status:422});
+  await refresh;
+  assert.equal(h.elements.get('#rows').children.length, 0);
+  assert.match(h.elements.get('#readstatus').textContent, /No partial results shown/);
+});
+test('older failure cannot erase newer successful counts', async () => {
+  const h = harness();
+  const older = h.pending.shift();
+  const refresh = h.refresh();
+  h.pending.shift()(success('newer'));
+  await refresh;
+  older({ok:false,status:500});
+  await settle();
+  assert.equal(h.elements.get('#rows').children[0].children[0].textContent,'newer');
+});
+test('older success cannot replace newer failure', async () => {
+  const h = harness();
+  const older = h.pending.shift();
+  const refresh = h.refresh();
+  h.pending.shift()({ok:false,status:422});
+  await refresh;
+  older(success('older'));
+  await settle();
+  assert.equal(h.elements.get('#rows').children.length,0);
+  assert.match(h.elements.get('#readstatus').textContent,/No partial results shown/);
+});

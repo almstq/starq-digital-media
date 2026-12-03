@@ -1,0 +1,17 @@
+{
+  "status": "proposed-settings-not-applied",
+  "description": "Evidence-first research, digital media and founder-controlled intelligence — Starq Technologies.",
+  "homepage": "https://starq.mv",
+  "topics": [
+    "rust",
+    "axum",
+    "research",
+    "digital-media",
+    "evidence-provenance",
+    "agentic-engineering",
+    "maldives",
+    "data-governance"
+  ],
+  "visibility": "public",
+  "note": "VISION may apply authorized cosmetic metadata using verified GitHub CLI/UI. No billing or security changes. Verify after update. No license selected."
+}
