@@ -1,0 +1,2 @@
+# Image brief
+Question ID / platform / aspect ratio (default 1:1) / exact headline / visual concept / approved brand palette and logo / accessibility alt text / prohibited elements (fake statistics, unapproved logos, identifiable participant imagery). Generate visual separately; verify text and branding before publishing.
