@@ -27,4 +27,4 @@ Exact candidate evidence, review and appropriate approval for each core requirem
 | C23 | Scale | staged synthetic load tests and documented bottlenecks | open |
 | C24 | Release | exact artifact, rollback, independent acceptance/founder approval | blocked |
 | C25 | Future research | experiments retained; conditional field/product expansion | documented |
-No silent scope shrink. No readiness claim from documentation or volume alone. PREPARATION ONLY.
+No silent scope shrink. No readiness claim from documentation or volume alone. ENGINEERING AUTHORIZED; release remains gated.
