@@ -14,7 +14,7 @@ BEGIN
  OR EXISTS (SELECT 1 FROM pg_roles WHERE rolname IN ('si04_fixture_a','si04_fixture_b','si04_fixture_unmapped')) THEN
    RAISE EXCEPTION 'Fixture target not empty or fixture role already exists';
  END IF;
-END
+END;
 $guard$;
 CREATE ROLE si04_fixture_a NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;
 CREATE ROLE si04_fixture_b NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;
@@ -92,7 +92,7 @@ BEGIN
   RAISE EXCEPTION 'private approvals exposed';
  EXCEPTION WHEN insufficient_privilege THEN NULL; END;
  RAISE NOTICE 'PASS project A isolation, constraints, append-only grants and private tables';
-END
+END;
 $test$;
 RESET SESSION AUTHORIZATION;
 SET LOCAL SESSION AUTHORIZATION si04_fixture_b;
@@ -100,7 +100,7 @@ DO $test$
 BEGIN
  IF si04.bound_project() IS DISTINCT FROM '00000000-0000-0000-0000-000000000002'::uuid OR (SELECT count(*) FROM si04.projects)<>1 OR (SELECT count(*) FROM si04.observations)<>0 THEN RAISE EXCEPTION 'project B observed A data'; END IF;
  RAISE NOTICE 'PASS project B isolation';
-END
+END;
 $test$;
 RESET SESSION AUTHORIZATION;
 SET LOCAL SESSION AUTHORIZATION si04_fixture_unmapped;
@@ -108,7 +108,7 @@ DO $test$
 BEGIN
  IF si04.bound_project() IS NOT NULL OR EXISTS(SELECT 1 FROM si04.projects) OR EXISTS(SELECT 1 FROM si04.observations) THEN RAISE EXCEPTION 'unmapped role can read data'; END IF;
  RAISE NOTICE 'PASS unmapped role denied';
-END
+END;
 $test$;
 RESET SESSION AUTHORIZATION;
 UPDATE si04_private.project_logins SET active=false WHERE role_name='si04_fixture_a';
@@ -117,7 +117,7 @@ DO $test$
 BEGIN
  IF si04.bound_project() IS NOT NULL OR EXISTS(SELECT 1 FROM si04.observations) THEN RAISE EXCEPTION 'revoked mapping remains active'; END IF;
  RAISE NOTICE 'PASS disabled mapping denied';
-END
+END;
 $test$;
 RESET SESSION AUTHORIZATION;
 -- Approval consumption proof of transactional primitive only. This does NOT establish
@@ -145,6 +145,6 @@ BEGIN
  GET DIAGNOSTICS n=ROW_COUNT;
  IF n<>0 THEN RAISE EXCEPTION 'approval reuse accepted'; END IF;
  RAISE NOTICE 'PASS sequential approval reuse rejection and rollback';
-END
+END;
 $test$;
 ROLLBACK;
