@@ -1,0 +1,8 @@
+# Public-safe registry; verify URLs before enabling.
+platforms:
+  facebook: {url: null, verified: false}
+  linkedin: {url: null, verified: false}
+  instagram: {url: null, verified: false}
+  x: {url: null, verified: false}
+  tiktok: {url: null, verified: false}
+  youtube: {url: null, verified: false}
