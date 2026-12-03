@@ -1,0 +1,2 @@
+# Security
+Public repository: never commit secrets, credentials, identifiable participant data, raw recordings or restricted corporate records. Report accidental exposure privately to the owner; revoke exposed credentials and coordinate remediation.
