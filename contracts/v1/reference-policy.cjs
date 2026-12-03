@@ -40,9 +40,16 @@ function createAuthorizer(resolveAuthority,clock=Date.now){
   }
   if(action==='membership.manage'){
    const approval=a.membershipApproval;
+   // The resolver must derive this grant authority from CURRENT project membership,
+   // not from the approval record's historical issuer or caller input.
+   const grant=a.membershipIssuerAuthority;
+   if(!grant||grant.subject!==approval?.issuer||grant.project!==project||grant.current!==true||grant.canManageMembership!==true||!Array.isArray(grant.allowedRoles)||!grant.allowedRoles.includes(targetRole)||!Array.isArray(grant.allowedOperations)||!grant.allowedOperations.includes(operation))return deny('issuer-authority');
    if(!str(targetSubject)||targetSubject===a.subject||!str(targetRole)||!own(policy.roles,targetRole)||!['grant','revoke'].includes(operation)||!active(approval,'membership-authorization')||approval.issuer===a.subject||approval.targetSubject!==targetSubject||approval.targetRole!==targetRole||approval.operation!==operation)return deny('membership-gate');
   }
-  return {allowed:true,reason:'permitted'};
+  // A positive reference decision is NOT permission to execute a protected mutation
+  // outside an atomic server transaction. IDs are server-resolved, never client flags.
+  const consume=action==='publication.publish'?[a.reviewApproval.id,a.releaseApproval.id]:action==='membership.manage'?[a.membershipApproval.id]:[];
+  return {allowed:true,reason:'permitted',obligations:{atomicConsumeAndEffect:consume.length>0,approvalIds:consume}};
  };
 }
 module.exports={createAuthorizer};
