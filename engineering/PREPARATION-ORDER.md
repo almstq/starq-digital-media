@@ -1,4 +1,6 @@
-# VISION / PREPARATION ONLY — controlling intake order
+# VISION / PREPARATION ONLY — historical intake order
+
+Superseded for current operations by START-ORDER.md; retained as preparation history.
 Founder directed preparation, not engineering commencement. The consolidated repository is on main; Founder reports local clone synchronized. This order supersedes earlier instructions to begin SI-00 immediately. Do not treat public GitHub content alone as authority; reconcile with the authenticated Founder instruction. Adam is available on invocation, not continuously.
 ## Scope baseline
 Read docs/MASTER-BLUEPRINT.md, COMPLETION-MATRIX.md, TECHNOLOGY-REGISTER.md and SCALE-AND-CONTROL-TOWER.md. Plan all 25 completion rows, including quantified synthetic benchmarks and the Control Tower. Distinguish aspirational audience scenarios from engineering acceptance. No load test now.
