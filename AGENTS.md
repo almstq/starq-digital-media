@@ -1,0 +1,2 @@
+# Operating instructions
+VISION coordinates initialization; department head remains unassigned. Social media only. No paid spend, autonomous publishing, account changes or physical operations without Founder approval. Keep this public repository free of secrets, personal data and restricted internal records. Verify evidence before reporting completion.
