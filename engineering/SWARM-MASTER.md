@@ -1,7 +1,10 @@
 # STARQ / Disciplined engineering swarm — VISION initialization
+
+**HOLD:** PREPARATION ONLY. Follow PREPARATION-ORDER.md and EXECUTION-STATE.json now; this guide describes subsequent authorized execution. Do not execute SI-00 or launch workers. Scope is docs/MASTER-BLUEPRINT.md and COMPLETION-MATRIX.md, including SCALE-AND-CONTROL-TOWER.md.
+
 Purpose: convert founder-originated design into verified software using existing Starq engineering seats, not uncontrolled concurrent agents. Adam external lead; VISION local engineering manager; Founder approves spending, production, account/security changes and public publishing. No business department head appointed.
 ## 1. First session
-Fetch origin; inspect main, VISION draft PR #2, Adam R2 draft and issue #1. Inspect exact SHAs; preserve other worktrees. Run locked Rust tests/build and Node tests on reviewed candidate, record tools, commands, exit codes and evidence. Account-restricted hosted CI is not a compiler failure. Do not retry billing-blocked CI or change billing. Reconcile integration branch with serial reviewed PRs, no force push. Read ENGINEERING-DESIGN, WORK-PACKAGES, RELEASE-PLAYBOOK, AUDIT-R2, AGENTS.
+After explicit start, inspect consolidated main, merged PR #2/#3 and issue #1. Inspect exact SHAs; preserve other worktrees. Run locked Rust tests/build and Node tests on reviewed candidate, record tools, commands, exit codes and evidence. Account-restricted hosted CI is not a compiler failure. Do not retry billing-blocked CI or change billing. Reconcile integration branch with serial reviewed PRs, no force push. Read ENGINEERING-DESIGN, WORK-PACKAGES, RELEASE-PLAYBOOK, AUDIT-R2, AGENTS.
 ## 2. Discover local capacity
 Privately inventory installed runners, model/provider quotas, current other-studio workloads, memory/CPU/GPU, tool versions, GitHub account permissions, approved repositories and path ownership. Do not publish paths, tokens, emails or private source. Discover actual CLI syntax using installed help; do not assume identical flags for Hermes, Codex, Claude, AG, Copilot or other seats. Use existing tools; no new paid capacity. 
 ## 3. Command structure
@@ -15,4 +18,4 @@ Begin one implementer and one bounded reviewer, scale only when measured capacit
 ## 7. Handover and continuity
 Finish safe operation, save work, test, commit/push permitted files, verify remote SHA, record working tree and excluded files, blocker, exact next action in issue #1/PR. No hidden work in session; private runtime state stays restricted. Adam acknowledges on next invocation. Do not assume receipt just because a comment exists. If lease expires, preserve branch/uncommitted work and inspect before reassignment; do not reset another worker. If emergency stop, only managed project processes are in scope; do not kill other studios. 
 ## 8. Initial assignment
-Start SI-00 only. After acceptance, schedule disjoint SI-01 research and SI-02 frontend counts work. Hold infrastructure/auth work until contracts/permissions verified. See WORK-PACKAGES. Founder needs no terminal instructions except verified emergency card. VISION delivers that card after installation and no-agent drill.
+After explicit Founder authorization, start SI-00 only. After acceptance, schedule disjoint SI-01 research and SI-02 frontend counts work. Hold infrastructure/auth work until contracts/permissions verified. See WORK-PACKAGES. Founder needs no terminal instructions except verified emergency card. VISION delivers that card after installation and no-agent drill.
