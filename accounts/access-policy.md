@@ -1,0 +1,2 @@
+# Access policy
+Inventory account ownership, roles, recovery, MFA, connected apps, analytics and publishing capabilities in restricted storage. Use approved vault for credentials and tokens. Never commit passwords, private emails, recovery codes or vault locations here. No duplicate accounts, permission changes or rotation without approval.
