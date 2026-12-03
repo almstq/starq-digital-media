@@ -1,0 +1,544 @@
+{
+  "snapshot": "175c4728c87e705f1f1e11b1ec95afc55137bba8",
+  "truncated": false,
+  "tracked_files": 103,
+  "tracked_bytes": 235062,
+  "by_directory": {
+    "(root)": 7,
+    ".github": 3,
+    "accounts": 3,
+    "analytics": 3,
+    "archive": 2,
+    "brand": 2,
+    "content": 6,
+    "docs": 4,
+    "engineering": 14,
+    "future": 1,
+    "governance": 2,
+    "infrastructure": 1,
+    "integrations": 14,
+    "management": 18,
+    "operations": 2,
+    "prototype": 13,
+    "research": 5,
+    "scripts": 3
+  },
+  "note": "Verified GitHub tree snapshot before adding this manifest; not a local-machine inventory or secret audit. New commits will change the tree.",
+  "files": [
+    {
+      "path": ".env.example",
+      "size": 56,
+      "sha": "ebb2ef28ba125452548cb189fb8f5da4d715ed43"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/engineering-packet.md",
+      "size": 476,
+      "sha": "93d7f6f36fb1f34e1ed8c7c9cdd3d1971ca01e3b"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "size": 598,
+      "sha": "0ada64265fb740f33260033da60d9d4787bc7619"
+    },
+    {
+      "path": ".github/workflows/intelligence-prototype.yml",
+      "size": 711,
+      "sha": "52339b0bfa2e8cfafbb64b6f9d374fa7ccb74684"
+    },
+    {
+      "path": ".gitignore",
+      "size": 87,
+      "sha": "2025257b044a04ce771171019b6e82891ffa2568"
+    },
+    {
+      "path": "AGENTS.md",
+      "size": 1337,
+      "sha": "68a04a5650da8d7756fa0a3b96f24abc31bc1b3f"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "size": 586,
+      "sha": "d4b3d0dd1a1488621fa587d2815da854649c5af4"
+    },
+    {
+      "path": "README.md",
+      "size": 7778,
+      "sha": "7f392150cb8258375435d9b740744e5079d559ff"
+    },
+    {
+      "path": "SECURITY.md",
+      "size": 249,
+      "sha": "44ab5ea9c292679d5ed2bb209eba3085340a2aac"
+    },
+    {
+      "path": "START-HERE.md",
+      "size": 2126,
+      "sha": "5de6892d384a1fa7b586a7c1ab40865de04bb3f7"
+    },
+    {
+      "path": "accounts/access-policy.md",
+      "size": 342,
+      "sha": "9c6790927edb39b7cfe889decbeda4db4db2aa86"
+    },
+    {
+      "path": "accounts/authorization-runbook.md",
+      "size": 979,
+      "sha": "ce75851b054c4c20a79a382d2b5d5a6041547087"
+    },
+    {
+      "path": "accounts/platform-registry.yaml",
+      "size": 301,
+      "sha": "3d79cb2e874c977913b59b27caeb70c0c9f593d6"
+    },
+    {
+      "path": "analytics/README.md",
+      "size": 360,
+      "sha": "24c1461c4f122fda504a5f7b17a622a9faa508b5"
+    },
+    {
+      "path": "analytics/reports/template.md",
+      "size": 229,
+      "sha": "1cb07b7c1882612d057a323196ea9fbfca76c9a6"
+    },
+    {
+      "path": "analytics/templates/post-metrics.csv",
+      "size": 166,
+      "sha": "7a0331e057f54e98aab940b94371c8a647bc2be6"
+    },
+    {
+      "path": "archive/ARTIFACT-REGISTER.template.md",
+      "size": 1379,
+      "sha": "6f9f7bfdbe1ce4965b738a62a13982fd63a07af3"
+    },
+    {
+      "path": "archive/README.md",
+      "size": 1118,
+      "sha": "7cebae7f234ae27a355fd9d2a8f2bd0d17031f69"
+    },
+    {
+      "path": "brand/README.md",
+      "size": 252,
+      "sha": "ce5133200af3baf4f86023edeea868d4f5b97865"
+    },
+    {
+      "path": "brand/genesis-cipher.md",
+      "size": 1313,
+      "sha": "de9b332638fef6c11543e57d6b254cff074dd4e1"
+    },
+    {
+      "path": "content/README.md",
+      "size": 418,
+      "sha": "76359edad2d85ee22809c265e314f8c02c49f8f6"
+    },
+    {
+      "path": "content/campaigns/genesis-cipher.md",
+      "size": 1167,
+      "sha": "c35a4a1da0f5b6164383f8974957b8acb95f3ee0"
+    },
+    {
+      "path": "content/content-calendar/2026-12-pilot.md",
+      "size": 5882,
+      "sha": "88e5496d28152809110e16663a1462bda9599818"
+    },
+    {
+      "path": "content/content-calendar/README.md",
+      "size": 231,
+      "sha": "4d9ca396f2f8fab15b272288069c470d47b7bc5b"
+    },
+    {
+      "path": "content/templates/image-brief.md",
+      "size": 323,
+      "sha": "2bdb4c18891fcf30b04a64b9c0c0c23348b18495"
+    },
+    {
+      "path": "content/templates/question-post.md",
+      "size": 209,
+      "sha": "9b2b4ba714cdb2246d3b6ab5bc46eb43528331fa"
+    },
+    {
+      "path": "docs/COMPLETION-MATRIX.md",
+      "size": 2368,
+      "sha": "426122566134fbb8cfbb709c3a95c22392dc7c82"
+    },
+    {
+      "path": "docs/MASTER-BLUEPRINT.md",
+      "size": 7463,
+      "sha": "e1f684a0b20602546a5fdea128eb46dd2aee48df"
+    },
+    {
+      "path": "docs/SCALE-AND-CONTROL-TOWER.md",
+      "size": 8366,
+      "sha": "50a57e867e64a59bf90dbf4f59b364db4cc6a0b2"
+    },
+    {
+      "path": "docs/TECHNOLOGY-REGISTER.md",
+      "size": 832,
+      "sha": "146c8d26242c649507e51c5129411e55d7b99cea"
+    },
+    {
+      "path": "engineering/AUDIT-R2.md",
+      "size": 3202,
+      "sha": "6104c0b069b11924ca9893519fa402ae76563ab3"
+    },
+    {
+      "path": "engineering/AUDIT-TRACEABILITY.md",
+      "size": 2393,
+      "sha": "fe4a4c39d7ea99480455884551ed3d5a27af9d34"
+    },
+    {
+      "path": "engineering/ENGINEERING-DESIGN.md",
+      "size": 5778,
+      "sha": "7d4f3758cc7d2c2af7674fe1bf1cb12722f2d9ad"
+    },
+    {
+      "path": "engineering/EXECUTION-STATE.json",
+      "size": 632,
+      "sha": "a6cf835e43ba82a31d7c935de4fb5fc33a18ea8a"
+    },
+    {
+      "path": "engineering/PACKET-VALIDATION.md",
+      "size": 1048,
+      "sha": "cb399e691e4de5ee7f715395dc93b2ec702df6c8"
+    },
+    {
+      "path": "engineering/PREP-REPORT.template.md",
+      "size": 1887,
+      "sha": "cb0cf775fe91f336b37b64a6470b2e12bca5b3cc"
+    },
+    {
+      "path": "engineering/PREPARATION-ORDER.md",
+      "size": 3952,
+      "sha": "1ce9208bb7d5a55c161926d9a1c2d82c225ebb8c"
+    },
+    {
+      "path": "engineering/RELEASE-GATES.json",
+      "size": 2106,
+      "sha": "6bb6b61fe45b16d52a8c09d71b4f564ebaee1ec7"
+    },
+    {
+      "path": "engineering/RELEASE-PLAYBOOK.md",
+      "size": 2760,
+      "sha": "9c26eca818f3e74a0b103fcb3709527550fcf585"
+    },
+    {
+      "path": "engineering/RESEARCH-EXPERIMENTS.md",
+      "size": 2761,
+      "sha": "ad447037a8b21c03bc6399a5d8caeac98ece6df2"
+    },
+    {
+      "path": "engineering/SWARM-MASTER.md",
+      "size": 5262,
+      "sha": "daed384ec1d05fa2f9dbc36dc04cc5f443aafcc9"
+    },
+    {
+      "path": "engineering/WORK-PACKAGES.md",
+      "size": 2366,
+      "sha": "5258bba1055c693470c5f68858095328fa4e8f64"
+    },
+    {
+      "path": "engineering/examples/work-packet.json",
+      "size": 695,
+      "sha": "7df797a083e7503119e5aa8414fa1cbd6926e362"
+    },
+    {
+      "path": "engineering/repository-metadata.json",
+      "size": 702,
+      "sha": "fb0ea55a5526940c0b2388e9a5617b75a648582c"
+    },
+    {
+      "path": "future/field-research/README.md",
+      "size": 368,
+      "sha": "857c6f0451738d4e283931653a5dd40fed9f255e"
+    },
+    {
+      "path": "governance/department-charter.md",
+      "size": 390,
+      "sha": "8d63db0a874b599f1e545db8913522d80af616f0"
+    },
+    {
+      "path": "governance/roadmap.md",
+      "size": 510,
+      "sha": "077bdd0944986c3a71ce238247fc1c58ef69be11"
+    },
+    {
+      "path": "infrastructure/README.md",
+      "size": 289,
+      "sha": "4c1a833db314cc52b3c9647fb5fc568a00b02121"
+    },
+    {
+      "path": "integrations/corporate-website/README.md",
+      "size": 216,
+      "sha": "8347ba1a1a85e8e4ab291a12dd33a6cd9579ada6"
+    },
+    {
+      "path": "integrations/corporate-website/starq-feed.md",
+      "size": 3192,
+      "sha": "bede7889afe9cbaef6d8f97e37b2f2c6f48f6e4f"
+    },
+    {
+      "path": "integrations/social-platforms/README.md",
+      "size": 1063,
+      "sha": "5b7e5978d481b7982d34460efbcbadf84fbb07ee"
+    },
+    {
+      "path": "integrations/starq-command/README.md",
+      "size": 242,
+      "sha": "596f145835b6c86dba01e3d1dd2bc05e46ee5d4b"
+    },
+    {
+      "path": "integrations/starq-intelligence/README.md",
+      "size": 1721,
+      "sha": "6777365b7e0c79d2744f4a6fd18b66ef744b123d"
+    },
+    {
+      "path": "integrations/starq-intelligence/agent-execution.md",
+      "size": 1714,
+      "sha": "5aabcea427821a511d8e7bdd416200d54f6f3ba4"
+    },
+    {
+      "path": "integrations/starq-intelligence/design-system.md",
+      "size": 2269,
+      "sha": "f0301ad718fac3484d7571d41913c1b60742f6f0"
+    },
+    {
+      "path": "integrations/starq-intelligence/engineering-specification.md",
+      "size": 3179,
+      "sha": "870d6514aea48fed1d7294e0de05be8d6bc35b85"
+    },
+    {
+      "path": "integrations/starq-intelligence/local-integration-assessment.md",
+      "size": 2617,
+      "sha": "e9e0fac071f00a8ea364fb2d5c9edd29398a3727"
+    },
+    {
+      "path": "integrations/starq-intelligence/product-specification.md",
+      "size": 1805,
+      "sha": "ec635a915408cf609d99578c54403fbbc8f29f55"
+    },
+    {
+      "path": "integrations/starq-intelligence/qa-audit.md",
+      "size": 2600,
+      "sha": "a0a0b237652fb525ce6b021cd2204513e79985e8"
+    },
+    {
+      "path": "integrations/starq-intelligence/research-register.md",
+      "size": 2469,
+      "sha": "62967095313262ebfdad3944191e90c1a4b2f2d6"
+    },
+    {
+      "path": "integrations/starq-intelligence/screen-contracts.md",
+      "size": 3161,
+      "sha": "81f1b687b439de174d211f5a9218f7a20125fffc"
+    },
+    {
+      "path": "integrations/starq-intelligence/social-account-control.md",
+      "size": 3001,
+      "sha": "9c21689730a49c65e9bf57a147ae7a9731463759"
+    },
+    {
+      "path": "management/ADAM-CONTINUATION.md",
+      "size": 11016,
+      "sha": "ad036e9b4d6c7f24437035d0dbb80b5287e68cba"
+    },
+    {
+      "path": "management/VISION-PREPARATION-HANDOVER.md",
+      "size": 2497,
+      "sha": "9cd2a0e75e0304b5e3bba2cf3372f0465817de3a"
+    },
+    {
+      "path": "management/VISION-QUICKSTART.md",
+      "size": 1612,
+      "sha": "35f06cd1ac853b690717513108fec28bcd242df8"
+    },
+    {
+      "path": "management/engineering-coordination.md",
+      "size": 3279,
+      "sha": "0e8b006abb86384182769c140f2a0f531063bb16"
+    },
+    {
+      "path": "management/external-engineering-charter.md",
+      "size": 1432,
+      "sha": "b82011042b3eb1b2bba392598c8c389f8af073bc"
+    },
+    {
+      "path": "management/founder-control-centre.md",
+      "size": 3504,
+      "sha": "e7e557a052ebd9deccfd08421162da802d007809"
+    },
+    {
+      "path": "management/founder-installation-card.template.md",
+      "size": 1489,
+      "sha": "60b2010c897def8defb47bceef8f634510c436f6"
+    },
+    {
+      "path": "management/founder-pocket-guide.md",
+      "size": 1336,
+      "sha": "973ca5f0882c76c412ebae941001971b53ca61d6"
+    },
+    {
+      "path": "management/founder-safety-pamphlet.txt",
+      "size": 2130,
+      "sha": "3b5c745a2abc4a7e746ff5b7b8cf9b30483a0351"
+    },
+    {
+      "path": "management/operating-model.md",
+      "size": 1868,
+      "sha": "6806e258baa57ea8c8bc2072e0b84e8f68e4fd0b"
+    },
+    {
+      "path": "management/unified-product.md",
+      "size": 2275,
+      "sha": "c15d3227e916070d6ad3d956ad610935cb3d8fca"
+    },
+    {
+      "path": "management/vision-handover.md",
+      "size": 793,
+      "sha": "389b6ffda78986481c9d725ee3b4f536c7aa5a60"
+    },
+    {
+      "path": "management/vision-integration-queue.md",
+      "size": 1089,
+      "sha": "e4c3ad6a97115984e94e438ec68b4c9fbd9052ce"
+    },
+    {
+      "path": "management/weekly-review.md",
+      "size": 324,
+      "sha": "aabdce60a00aa274d6149024127f31cd9180ff77"
+    },
+    {
+      "path": "management/work-packages/DM-WP-001.md",
+      "size": 615,
+      "sha": "85862562b8c7f25432291536aafd96125888abf5"
+    },
+    {
+      "path": "management/work-packages/DM-WP-002.md",
+      "size": 326,
+      "sha": "128ba40f97ba3fd6e492b1850dcb6f1724fbe362"
+    },
+    {
+      "path": "management/work-packages/DM-WP-003-008.md",
+      "size": 1357,
+      "sha": "d8e74c9d17190ddcbe3348ded07e8fa596d4fa3f"
+    },
+    {
+      "path": "management/work-packages/DM-WP-009.md",
+      "size": 743,
+      "sha": "79bdf2347ce1ccb6fc49358293629f51e9069b44"
+    },
+    {
+      "path": "operations/data-processing/README.md",
+      "size": 1011,
+      "sha": "75af86cff5c45d1c656e7aaee34c353ced9f3273"
+    },
+    {
+      "path": "operations/standard-operating-procedures/README.md",
+      "size": 336,
+      "sha": "6ba0a655729ea2454ade6abec7e7e17f63f8c80b"
+    },
+    {
+      "path": "prototype/intelligence/.gitignore",
+      "size": 32,
+      "sha": "190114313f9b5aab8f8d71de29ba1a222ac4cd3b"
+    },
+    {
+      "path": "prototype/intelligence/Cargo.lock",
+      "size": 46020,
+      "sha": "33bb548272366999fab34ff7e4d496a5cd8cdc46"
+    },
+    {
+      "path": "prototype/intelligence/Cargo.toml",
+      "size": 330,
+      "sha": "37f937852ab1572f5cd4f6af1298f7c66cef611e"
+    },
+    {
+      "path": "prototype/intelligence/Dockerfile",
+      "size": 326,
+      "sha": "341926b2b69afa62bec84131f837ad2743458719"
+    },
+    {
+      "path": "prototype/intelligence/README.md",
+      "size": 818,
+      "sha": "3690d5f968c80388fcdf86fe2545abb19705d340"
+    },
+    {
+      "path": "prototype/intelligence/RELEASE-GATES.md",
+      "size": 601,
+      "sha": "89df59242baafe3861a1fb6b6c69453188ae25f6"
+    },
+    {
+      "path": "prototype/intelligence/platform-contract.json",
+      "size": 671,
+      "sha": "c65bf99a364017b61159c9d312286f075b1035b3"
+    },
+    {
+      "path": "prototype/intelligence/src/main.rs",
+      "size": 6062,
+      "sha": "15655aa5c19668c218bbe0b88be8293e67b0a9b4"
+    },
+    {
+      "path": "prototype/intelligence/start-local.ps1",
+      "size": 385,
+      "sha": "d385320275d5dfc7fb5ed6e00500f27ee989aab9"
+    },
+    {
+      "path": "prototype/intelligence/start-local.sh",
+      "size": 205,
+      "sha": "145a3464ed47c47d81849e4b692052a45195bc0d"
+    },
+    {
+      "path": "prototype/intelligence/tests/ui.test.cjs",
+      "size": 3531,
+      "sha": "fb4f8b6cda8c2d70c11a28927dbbcda314ab430c"
+    },
+    {
+      "path": "prototype/intelligence/ui/index.html",
+      "size": 3927,
+      "sha": "3217b85478688c946f342863471e98a6471dbf8b"
+    },
+    {
+      "path": "prototype/intelligence/ui/social-accounts.html",
+      "size": 2397,
+      "sha": "786a92ea272acac65a01965435f53a448a967d23"
+    },
+    {
+      "path": "research/consent/README.md",
+      "size": 302,
+      "sha": "eff5b3786b144f6bfa878b3406180b8afab43798"
+    },
+    {
+      "path": "research/data-dictionary.md",
+      "size": 387,
+      "sha": "e7c35c372c3058da71206fd95b410cdaff0a3fb9"
+    },
+    {
+      "path": "research/master-questionnaire.md",
+      "size": 1405,
+      "sha": "ed5dbfe9d77af4d18b0d908b36669491b8ff11a2"
+    },
+    {
+      "path": "research/methodology.md",
+      "size": 497,
+      "sha": "66c906e7c02f25566f54f160d42f359a2831e0a6"
+    },
+    {
+      "path": "research/templates/aggregate-results.csv",
+      "size": 120,
+      "sha": "d090cfa409429f5e566a759b53d194c070598539"
+    },
+    {
+      "path": "scripts/check-packet.cjs",
+      "size": 2604,
+      "sha": "6f8b7ebbb9e05b21d2089909d0b0ce73fd002281"
+    },
+    {
+      "path": "scripts/check-packet.test.cjs",
+      "size": 10145,
+      "sha": "185308280584a1c5ee7fc50b638a854476c81042"
+    },
+    {
+      "path": "scripts/preflight.ps1",
+      "size": 1213,
+      "sha": "ad15e63e87f80743e2b02314dc19e2dc21cf6e1e"
+    }
+  ]
+}
