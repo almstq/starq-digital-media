@@ -1,0 +1,2 @@
+# Brand
+Use approved Starq logos and visual identity. Verify asset rights. Content should be approachable, neutral, bilingual where appropriate, and native to each platform. Do not imply official government affiliation or representative survey results.
