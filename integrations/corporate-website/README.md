@@ -1,0 +1,2 @@
+# Corporate website
+See DM-WP-001. Verify current production baseline before editing. Website owns rendering; this department owns verified public profile URLs. Starq Feed is a related dependency, not a prerequisite.
