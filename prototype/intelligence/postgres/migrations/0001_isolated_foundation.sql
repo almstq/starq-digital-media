@@ -10,10 +10,13 @@ BEGIN
  IF current_setting('server_version_num')::integer / 10000 <> 17 THEN
    RAISE EXCEPTION 'PostgreSQL 17 required for this candidate';
  END IF;
+ IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname=current_user AND NOT rolsuper AND NOT rolbypassrls AND NOT rolcreaterole) THEN
+   RAISE EXCEPTION 'Migration requires a dedicated non-superuser, non-BYPASSRLS schema owner';
+ END IF;
  IF EXISTS (SELECT 1 FROM pg_namespace WHERE nspname IN ('si04','si04_private')) THEN
    RAISE EXCEPTION 'Existing SI-04 schema; inspect migration history, do not overwrite';
  END IF;
-END
+END;
 $guard$;
 CREATE SCHEMA si04;
 CREATE SCHEMA si04_private;
@@ -51,7 +54,8 @@ CREATE TABLE si04.publication_revisions (
  revision integer NOT NULL CHECK (revision>0),
  author_subject text NOT NULL CHECK (length(btrim(author_subject)) BETWEEN 1 AND 256),
  content_hash text NOT NULL CHECK (content_hash ~ '^[a-f0-9]{64}$'),
- PRIMARY KEY(project_id,publication_id,revision)
+ PRIMARY KEY(project_id,publication_id,revision),
+ UNIQUE(project_id,publication_id,revision,content_hash)
 );
 CREATE TABLE si04.import_batches (
  project_id uuid NOT NULL,
@@ -115,7 +119,7 @@ BEGIN
    EXECUTE format('ALTER TABLE si04.%I FORCE ROW LEVEL SECURITY',t);
    EXECUTE format('CREATE POLICY project_boundary ON si04.%I USING (project_id = si04.bound_project()) WITH CHECK (project_id = si04.bound_project())',t);
  END LOOP;
-END
+END;
 $policies$;
 REVOKE ALL ON ALL TABLES IN SCHEMA si04 FROM PUBLIC;
 -- Reference approval ledger: private, no runtime grants, no mutation API yet.
@@ -136,7 +140,7 @@ CREATE TABLE si04_private.approvals (
  revoked_at timestamptz,
  consumed_at timestamptz,
  PRIMARY KEY(project_id,approval_id),
- FOREIGN KEY(project_id,resource_id,revision) REFERENCES si04.publication_revisions(project_id,publication_id,revision),
+ FOREIGN KEY(project_id,resource_id,revision,content_hash) REFERENCES si04.publication_revisions(project_id,publication_id,revision,content_hash),
  CHECK (length(btrim(grantee_subject))>0 AND length(btrim(issuer_subject))>0),
  CHECK (
  (kind IN ('independent-review','publication-authorization') AND action_name='publication.publish' AND resource_id IS NOT NULL AND revision IS NOT NULL AND revision>0 AND content_hash IS NOT NULL AND content_hash ~ '^[a-f0-9]{64}$' AND target_subject IS NULL AND target_role IS NULL AND target_operation IS NULL)
