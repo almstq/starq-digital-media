@@ -1,0 +1,2 @@
+# Measurement
+Use available free native platform analytics: reach, impressions, reactions, comments, shares, follower growth, poll responses and video retention where available. Record platform definitions and date windows. Separate marketing metrics from research response counts. Never equate impressions with respondents. No invented or unavailable metrics.
