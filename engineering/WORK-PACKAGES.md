@@ -1,5 +1,5 @@
 # Dependency-ordered queue
-PREPARATION ONLY: no packet activated. Full scope: docs/MASTER-BLUEPRINT.md, COMPLETION-MATRIX.md and SCALE-AND-CONTROL-TOWER.md. SI-07 includes stable snapshot analytics and Control Tower data contracts; SI-08 includes protected Control Tower UI; SI-13 includes staged synthetic scale benchmarks and one-day demonstration plan, not a guaranteed record. VISION must map every completion row to specific packet acceptance before start.
+ENGINEERING AUTHORIZED: VISION may activate SI-00 and dependency-ready packets subject to verified capacity and technical gate acceptance. Full scope: docs/MASTER-BLUEPRINT.md, COMPLETION-MATRIX.md and SCALE-AND-CONTROL-TOWER.md. SI-07 includes stable snapshot analytics and Control Tower data contracts; SI-08 includes protected Control Tower UI; SI-13 includes staged synthetic scale benchmarks and one-day demonstration plan, not a guaranteed record. VISION must map every completion row to specific packet acceptance before start.
 Each row becomes a scoped packet only when VISION assigns owner/reviewer, paths, budget, base and acceptance. No parallel shared-file writing.
 | ID | Deliverable | Depends | Proof |
 |---|---|---|---|
