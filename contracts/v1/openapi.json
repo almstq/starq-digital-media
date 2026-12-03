@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Starq Intelligence candidate contract",
-    "version": "0.1.0",
-    "description": "Proposed, unimplemented production contract. Identity integration and project authorization must be verified. No public deployment."
+    "version": "0.1.1",
+    "description": "Proposed, unimplemented six-operation subset. Publication, membership, source, audit and other operations deferred. No public deployment."
   },
   "security": [
     {
@@ -563,8 +563,10 @@
             "required": false,
             "schema": {
               "type": "string",
-              "maxLength": 1024
-            }
+              "maxLength": 1024,
+              "minLength": 1
+            },
+            "description": "Opaque server-issued random cursor, not an offset or client-controlled snapshot ID."
           },
           {
             "name": "limit",
@@ -582,8 +584,10 @@
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "pattern": "^[A-Z]{2}-[0-9]{3}$"
+            },
+            "description": "Only valid together with revision on initial request."
           },
           {
             "name": "revision",
@@ -592,7 +596,8 @@
             "schema": {
               "type": "integer",
               "minimum": 1
-            }
+            },
+            "description": "Only valid together with questionId on initial request."
           }
         ],
         "responses": {
@@ -696,6 +701,27 @@
               }
             }
           }
+        },
+        "description": "First page: optional questionId AND revision together, or neither. Continuation: cursor and optional limit only; no independent filters. Server resolves opaque random cursor to authenticated subject, project, normalized filter, snapshot, position and expiry; recheck permissions and snapshot validity on every page. Unknown or foreign cursors return 404; expired or invalidated own cursor returns 409, with instruction to restart. Invalid filter combinations return 422.",
+        "x-starq-query-rules": {
+          "paired": [
+            "questionId",
+            "revision"
+          ],
+          "cursorExcludes": [
+            "questionId",
+            "revision"
+          ],
+          "cursorBinding": [
+            "subject",
+            "projectId",
+            "filter",
+            "snapshotId",
+            "position",
+            "expiresAt"
+          ],
+          "cursorInvalidation": "409 restart; no partial results",
+          "foreignOrUnknown": "404"
         }
       }
     },
@@ -959,14 +985,38 @@
                 },
                 "missingReason": {
                   "type": "string",
-                  "maxLength": 128
+                  "maxLength": 128,
+                  "minLength": 1,
+                  "pattern": "\\S"
                 },
                 "observedAt": {
                   "type": "string",
                   "format": "date-time"
                 }
               },
-              "additionalProperties": false
+              "additionalProperties": false,
+              "if": {
+                "properties": {
+                  "answer": {
+                    "type": "null"
+                  }
+                },
+                "required": [
+                  "answer"
+                ]
+              },
+              "then": {
+                "required": [
+                  "missingReason"
+                ]
+              },
+              "else": {
+                "not": {
+                  "required": [
+                    "missingReason"
+                  ]
+                }
+              }
             }
           }
         },
@@ -1073,7 +1123,10 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Opaque server-issued continuation or null; bound to authorized snapshot and filter, revalidated on use."
           },
           "items": {
             "type": "array",
