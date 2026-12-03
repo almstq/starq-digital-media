@@ -3,10 +3,16 @@ on:
   push:
     paths:
       - 'prototype/intelligence/**'
+      - 'research/**'
+      - 'content/content-calendar/**'
+      - 'scripts/check-packet*.cjs'
       - '.github/workflows/intelligence-prototype.yml'
   pull_request:
     paths:
       - 'prototype/intelligence/**'
+      - 'research/**'
+      - 'content/content-calendar/**'
+      - 'scripts/check-packet*.cjs'
       - '.github/workflows/intelligence-prototype.yml'
   workflow_dispatch:
 permissions:
@@ -24,3 +30,5 @@ jobs:
       - run: cargo +stable test --locked
       - run: cargo +stable build --release --locked
       - run: node --test tests/ui.test.cjs
+      - run: node --test ../../research/tests/question-registry.test.cjs
+      - run: node --test ../../scripts/check-packet.test.cjs
