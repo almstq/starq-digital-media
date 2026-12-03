@@ -1,0 +1,23 @@
+name: Intelligence prototype
+on:
+  push:
+    paths:
+      - 'prototype/intelligence/**'
+      - '.github/workflows/intelligence-prototype.yml'
+  pull_request:
+    paths:
+      - 'prototype/intelligence/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: prototype/intelligence
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup update stable
+      - run: cargo +stable test
+      - run: cargo +stable build --release
