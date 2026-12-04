@@ -1,0 +1,148 @@
+{
+  "head": "e19a20cb784fb6b5a0504fad1f3b1bc95f9db1f9",
+  "branch": "vision/mission-integration",
+  "file_count": 28,
+  "total_bytes": 284932,
+  "files": [
+    {
+      "path": "prototype/intelligence/Cargo.toml",
+      "bytes": 489,
+      "sha256": "17b31cf9ba565405506b3ce84636608abf44c09138f139642e48d3a15ba45caa"
+    },
+    {
+      "path": "prototype/intelligence/src/main.rs",
+      "bytes": 12433,
+      "sha256": "87b2a39d764721958c5d30857874f1c8f2737af5f364fc62962904c966655147"
+    },
+    {
+      "path": "engineering/mission-analytics-contract.md",
+      "bytes": 8945,
+      "sha256": "4439589b87c62c39cceb69c38aac418e3c2e442b4538519de2d2a02022effdf6"
+    },
+    {
+      "path": "engineering/mission-intake-contract.md",
+      "bytes": 8506,
+      "sha256": "adacef7f44ec256661c3ee9be34657d59512f52e7ab04ec4ac2114baabcee2d9"
+    },
+    {
+      "path": "engineering/mission-jobs-contract.md",
+      "bytes": 5930,
+      "sha256": "59619521a43c2cf2ae8a31dddcb3a2f9d6fdbc3977bb1ce85ea282d90ebf0109"
+    },
+    {
+      "path": "engineering/mission-storage-contract.md",
+      "bytes": 8497,
+      "sha256": "7393cdced10deaa0803d80dffc08c539d947aecf5a9cd839af09dc55a4c4baeb"
+    },
+    {
+      "path": "prototype/intelligence/postgres/migrations/0001_isolated_foundation.sql",
+      "bytes": 8641,
+      "sha256": "8953cd8d7c850b50750ed6cfee00ad5452463113e3ac01e536620356f44750bc"
+    },
+    {
+      "path": "prototype/intelligence/postgres/migrations/0002_mission_storage.sql",
+      "bytes": 12497,
+      "sha256": "56c5516f675bc33ec8ea9ecac28f36e05e9ec3eeac2e97521ff9e6b356ca83e0"
+    },
+    {
+      "path": "prototype/intelligence/postgres/README.md",
+      "bytes": 10985,
+      "sha256": "87ad4497107059b75911e0b2fb9dce28e84c119ddd202dcc02078c8c2bebb8dc"
+    },
+    {
+      "path": "prototype/intelligence/postgres/tests/isolation.sql",
+      "bytes": 11181,
+      "sha256": "136b6af6647337a8c83cd114c32b2b090690a78c5fa03867cf1be9f91b9e98ed"
+    },
+    {
+      "path": "prototype/intelligence/postgres/tests/storage_binding.sql",
+      "bytes": 2324,
+      "sha256": "6c8b64fd38b1c8fe8a0059df771b1a9a34d584264ef094cb9bc604d56fc32d0d"
+    },
+    {
+      "path": "prototype/intelligence/postgres/tests/storage_catalog.sql",
+      "bytes": 2763,
+      "sha256": "2b9166ba7e6e44e57e290fba1aef852b6d421178b8ffd4fa0034b5f308e4811b"
+    },
+    {
+      "path": "prototype/intelligence/postgres/tests/storage_fixture.sql",
+      "bytes": 4962,
+      "sha256": "36d06a81dd23b4f5ecbca5bd5b4e989057f189f29bd16e5a9f7e269d7a630d39"
+    },
+    {
+      "path": "prototype/intelligence/src/analytics.rs",
+      "bytes": 7706,
+      "sha256": "112af261184be09c9088c8e3db957b94187431d9879314051161af69fa2aaff5"
+    },
+    {
+      "path": "prototype/intelligence/src/intake.rs",
+      "bytes": 17158,
+      "sha256": "4aff6fa1c32c064b81ad5b4420c13173b994a79a23311f6832acf93d5a1ceb4b"
+    },
+    {
+      "path": "prototype/intelligence/src/intake_http.rs",
+      "bytes": 17418,
+      "sha256": "a0b3c06a5b943ed22bccb2f506a54020f128ec5aec626ffdaa864fca6ff5518a"
+    },
+    {
+      "path": "prototype/intelligence/src/jobs.rs",
+      "bytes": 19777,
+      "sha256": "2954c0ac78cf5ff1aa91a0543b49eb1e1a1c1c52553e259781781758a124d3be"
+    },
+    {
+      "path": "prototype/intelligence/src/pipeline.rs",
+      "bytes": 11072,
+      "sha256": "712f00536b73bc25c6485411ff2405a93d27f4cfdd2764aec335597760926ced"
+    },
+    {
+      "path": "prototype/intelligence/src/storage.rs",
+      "bytes": 38361,
+      "sha256": "0b2882357a22fe5ecdec00c78d87fbd68dde6d07c4252329fd446e2dc55314b9"
+    },
+    {
+      "path": "prototype/intelligence/tests/analytics.rs",
+      "bytes": 8534,
+      "sha256": "93a9651eb33ae6655af79431d83010ae071038d273529c5d72582dfecf724aa5"
+    },
+    {
+      "path": "prototype/intelligence/tests/intake.rs",
+      "bytes": 6846,
+      "sha256": "53b00dc83a14ff2d345fe720475424da11a725dd889e3eaffd85557956bf5a07"
+    },
+    {
+      "path": "prototype/intelligence/tests/intake_domain.rs",
+      "bytes": 9608,
+      "sha256": "651e09d142c34aaf0e5abeaede38d50f320b4aeb5371b94095b0d28e07f0dacc"
+    },
+    {
+      "path": "prototype/intelligence/tests/intake_http.rs",
+      "bytes": 3291,
+      "sha256": "6c3fd5fcf8753e0069c90e6b7f36159e26ad98d2d8c9d4690e9ef4b38fb9df5d"
+    },
+    {
+      "path": "prototype/intelligence/tests/jobs.rs",
+      "bytes": 15726,
+      "sha256": "120910340d7fc099f6cfe678f4e9d133fa4b722e3aca3fa42d7334e3e6472edf"
+    },
+    {
+      "path": "prototype/intelligence/tests/pipeline-ui.test.cjs",
+      "bytes": 9911,
+      "sha256": "ce36d514795d42fd1b885474bf41065e7e6c22871cb8bdf1ef996033bb9354b9"
+    },
+    {
+      "path": "prototype/intelligence/tests/storage_mission.rs",
+      "bytes": 10644,
+      "sha256": "bb2210aa640c8508ff67211401091dbb51114742e2017c228babdac3da5a0279"
+    },
+    {
+      "path": "prototype/intelligence/tests/storage_target.rs",
+      "bytes": 1460,
+      "sha256": "b2d91ffca026cb3dcc5eb642e1d7d8942c744db8b08ca6ff14e481f21fadca01"
+    },
+    {
+      "path": "prototype/intelligence/ui/pipeline.html",
+      "bytes": 9267,
+      "sha256": "3409ead288d59cae9df1cc4a2bccb8c34b69e9d4b912c27deff4f9970528ed72"
+    }
+  ]
+}
