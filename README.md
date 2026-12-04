@@ -9,7 +9,7 @@
 
 </div>
 
-> **ENGINEERING AUTHORIZED · Development prototype · Synthetic data only.** Local development and bounded subagents authorized; production release is not authorized. This README describes the intended system and measurable ambitions, not an existing live service.
+> **TEMPORARY DEVELOPMENT REPOSITORY — PLATFORM ABSORPTION IN PROGRESS.** Founder has directed complete consolidation into the existing private Starq Platform repository. Standalone development is frozen; only closeout, preservation and verified transfer are authorized. See [closeout directive](engineering/PLATFORM-ABSORPTION-CLOSEOUT.md) and [execution state](engineering/EXECUTION-STATE.json). The remainder of this README is historical architecture and planning context, not an active development order or live service. No production release.
 
 ## What is Starq Intelligence?
 An integrated system that transforms questions about society, technology and commerce into durable organizational knowledge. Starq asks useful questions, publishes through its own corporate Feed, distributes approved material across social channels, collects authorized evidence, calculates reproducible findings and uses them to design the next research initiative.
@@ -95,7 +95,7 @@ VISION reported three Rust tests, two UI tests and a successful locked Windows b
 Founder-directed design and initial implementation by Adam (ChatGPT); local engineering, review and execution managed by VISION. SP/Platform, JARVIS, Codex, Claude, AG, Copilot and other authorized seats may contribute after allocation. One packet, exact base SHA, isolated work, scope, budget, independent review and traceable evidence. No continuous external operation implied. Collaboration history in [issue #1](https://github.com/almstq/starq-digital-media/issues/1), PR #2 and PR #3.
 
 ## Getting started
-Engineering is authorized. Read [START-HERE](START-HERE.md), [start order](engineering/START-ORDER.md), [execution state](engineering/EXECUTION-STATE.json) and [release playbook](engineering/RELEASE-PLAYBOOK.md). Adam approves technical scope and engineering gates; VISION manages local execution and evidence. Founder relays messages and retains sensitive business/release authority.
+For historical context only, read [START-HERE](START-HERE.md), [start order](engineering/START-ORDER.md), [execution state](engineering/EXECUTION-STATE.json) and [release playbook](engineering/RELEASE-PLAYBOOK.md). The closeout directive supersedes these historical start instructions. VISION manages preservation, transfer and evidence; founder retains sensitive business/release authority.
 
 ## Public boundary
 No credentials, private topology, identifiable responses or private account details in Git. Public visibility is not a license grant. Established engineering methods are reused; no worldwide novelty or record claim. [Security](SECURITY.md).
