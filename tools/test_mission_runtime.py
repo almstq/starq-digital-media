@@ -85,6 +85,124 @@ class ClusterSafety(unittest.TestCase):
             self.assertLess(events.index('acl'), events.index('write'))
             self.assertLess(events.index('verify'), events.index('write'))
 
+    def test_acl_replacement_uses_fresh_protected_current_user_descriptor(self):
+        c = cluster_module()
+        with tempfile.TemporaryDirectory(dir=TEST_SCRATCH) as tmp:
+            root = Path(tmp) / 'mission-pg'
+            root.mkdir()
+            with mock.patch.object(c, 'SCRATCH', Path(tmp)), \
+                 mock.patch.object(c, 'current_sid', return_value='S-1-5-21-123'), \
+                 mock.patch.object(c, 'powershell') as ps, mock.patch.object(c, 'run') as launch:
+                c.restrict_acl(root)
+            launch.assert_not_called()
+            ps.assert_called_once()
+            script = ps.call_args.args[0]
+            self.assertIn('[System.Security.AccessControl.DirectorySecurity]::new()', script)
+            self.assertIn('SetAccessRuleProtection($true,$false)', script)
+            self.assertIn('ContainerInherit, ObjectInherit', script)
+            self.assertIn('FullControl', script)
+            self.assertIn('S-1-5-21-123', script)
+            self.assertIn('Set-Acl -LiteralPath', script)
+            self.assertEqual(script.count('AddAccessRule('), 1)
+            self.assertNotIn('Get-Acl', script)
+            self.assertNotIn('icacls', script)
+            self.assertNotIn('-Recurse', script)
+
+    def test_resume_init_empty_preserves_directory_and_checks_acl_before_writes(self):
+        c = cluster_module()
+        with tempfile.TemporaryDirectory(dir=TEST_SCRATCH) as tmp:
+            root = Path(tmp) / 'mission-pg'
+            root.mkdir()
+            events = []
+            with mock.patch.object(c, 'SCRATCH', Path(tmp)), \
+                 mock.patch.object(c, 'restrict_acl', side_effect=lambda p: events.append('acl')), \
+                 mock.patch.object(c, 'verify_private', side_effect=lambda p: events.append('verify')), \
+                 mock.patch.object(c, 'write_private', side_effect=lambda *a, **kw: events.append('write')), \
+                 mock.patch.object(c, 'check_binaries'), mock.patch.object(c, 'require_idle_port'), \
+                 mock.patch.object(c, 'run') as launch:
+                c.Cluster(root).init(resume_empty=True)
+            self.assertTrue(root.is_dir())
+            self.assertEqual(list(root.iterdir()), [])
+            self.assertLess(events.index('acl'), events.index('write'))
+            self.assertLess(events.index('verify'), events.index('write'))
+            launch.assert_called_once()
+            self.assertEqual(Path(launch.call_args.args[0][0]).name, 'initdb.exe')
+
+    def test_resume_init_refuses_any_existing_entry_without_side_effects(self):
+        c = cluster_module()
+        for entry in ('config.json', 'initdb.pass', 'data', '.unexpected'):
+            with self.subTest(entry=entry), tempfile.TemporaryDirectory(dir=TEST_SCRATCH) as tmp:
+                root = Path(tmp) / 'mission-pg'
+                root.mkdir()
+                marker = root / entry
+                marker.write_text('preserve synthetic marker', encoding='utf8')
+                with mock.patch.object(c, 'SCRATCH', Path(tmp)), \
+                     mock.patch.object(c, 'restrict_acl') as acl, mock.patch.object(c, 'run') as launch:
+                    with self.assertRaises(ValueError):
+                        c.Cluster(root).init(resume_empty=True)
+                    acl.assert_not_called()
+                    launch.assert_not_called()
+                self.assertEqual(marker.read_text(encoding='utf8'), 'preserve synthetic marker')
+
+    def test_resume_init_refuses_wrong_root_missing_root_and_links(self):
+        c = cluster_module()
+        with tempfile.TemporaryDirectory(dir=TEST_SCRATCH) as tmp:
+            exact = Path(tmp) / 'mission-pg'
+            wrong = Path(tmp) / 'other'
+            wrong.mkdir()
+            with mock.patch.object(c, 'SCRATCH', Path(tmp)), \
+                 mock.patch.object(c, 'restrict_acl') as acl, mock.patch.object(c, 'run') as launch:
+                for root in (wrong, exact):
+                    with self.subTest(root=root), self.assertRaises(ValueError):
+                        c.Cluster(root).init(resume_empty=True)
+                exact.mkdir()
+                for method in ('is_symlink', 'is_junction'):
+                    with mock.patch.object(Path, method, return_value=True):
+                        with self.subTest(method=method), self.assertRaises(ValueError):
+                            c.Cluster(exact).init(resume_empty=True)
+                acl.assert_not_called()
+                launch.assert_not_called()
+
+    def test_resume_init_acl_readback_failure_writes_no_credentials(self):
+        c = cluster_module()
+        with tempfile.TemporaryDirectory(dir=TEST_SCRATCH) as tmp:
+            root = Path(tmp) / 'mission-pg'
+            root.mkdir()
+            with mock.patch.object(c, 'SCRATCH', Path(tmp)), \
+                 mock.patch.object(c, 'check_binaries'), mock.patch.object(c, 'require_idle_port'), \
+                 mock.patch.object(c, 'restrict_acl'), \
+                 mock.patch.object(c, 'verify_private', side_effect=ValueError('unsafe ACL')), \
+                 mock.patch.object(c, 'new_config') as credentials, \
+                 mock.patch.object(c, 'write_private') as write, mock.patch.object(c, 'run') as launch:
+                with self.assertRaises(ValueError):
+                    c.Cluster(root).init(resume_empty=True)
+                credentials.assert_not_called()
+                write.assert_not_called()
+                launch.assert_not_called()
+            self.assertEqual(list(root.iterdir()), [])
+
+    def test_resume_init_rechecks_emptiness_after_binary_and_port_discovery(self):
+        c = cluster_module()
+        with tempfile.TemporaryDirectory(dir=TEST_SCRATCH) as tmp:
+            root = Path(tmp) / 'mission-pg'
+            root.mkdir()
+            marker = root / '.appeared'
+            with mock.patch.object(c, 'SCRATCH', Path(tmp)), mock.patch.object(c, 'check_binaries'), \
+                 mock.patch.object(c, 'require_idle_port', side_effect=lambda: marker.write_text('preserve', encoding='utf8')), \
+                 mock.patch.object(c, 'restrict_acl') as acl, mock.patch.object(c, 'run') as launch:
+                with self.assertRaises(ValueError):
+                    c.Cluster(root).init(resume_empty=True)
+                acl.assert_not_called()
+                launch.assert_not_called()
+            self.assertEqual(marker.read_text(encoding='utf8'), 'preserve')
+
+    def test_resume_init_cli_dispatches_explicit_flag(self):
+        c = cluster_module()
+        cluster = mock.Mock()
+        with mock.patch.object(c, 'authorized_cluster', return_value=cluster), mock.patch('builtins.print'):
+            self.assertEqual(c.main(['--live-authorized', 'init', '--resume-init-empty']), 0)
+        cluster.init.assert_called_once_with(resume_empty=True)
+
     def test_init_existing_directory_refuses_without_deleting(self):
         c = cluster_module()
         with tempfile.TemporaryDirectory(dir=TEST_SCRATCH) as tmp:

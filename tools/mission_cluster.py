@@ -10,6 +10,8 @@ After separate live authorization: init -> start -> seed --roles-only -> explici
 apply --file prototype/intelligence/postgres/migrations/<reviewed>.sql -> seed.
 Each command requires the top-level --live-authorized flag. Set TMPDIR to the
 managed vision cache/scratch directory first; other temp locations are refused.
+If initialization failed before writing anything, init --resume-init-empty may
+retry only that exact existing empty root, without replacing or deleting it.
 Private config: TMPDIR/mission-pg/config.json (never emit its contents).
 seed adds only two synthetic projects/login mappings; the 100-observation QA
 fixture belongs to independent QA. Partial bootstrap is preserved and requires
@@ -61,10 +63,36 @@ def current_sid():
     return sid
 
 
+def require_exact_private_root(root):
+    root = Path(root).absolute()
+    if root != (SCRATCH / 'mission-pg').absolute():
+        raise ValueError('Only the exact managed private root is permitted')
+    if (SCRATCH.is_symlink() or SCRATCH.is_junction()
+            or root.is_symlink() or root.is_junction()
+            or root.resolve() != (SCRATCH / 'mission-pg').absolute()):
+        raise ValueError('Private root cannot be redirected')
+
+
 def restrict_acl(root):
     if os.name != 'nt':
         raise ValueError('This harness requires Windows ACL enforcement')
-    run(['icacls.exe', str(root), '/inheritance:r', '/grant:r', f'*{current_sid()}:(OI)(CI)F'])
+    require_exact_private_root(root)
+    literal = str(root).replace("'", "''")
+    sid = current_sid()
+    # A fresh descriptor replaces every existing explicit/inherited ACE. Do not
+    # merge with Get-Acl or grant:r: those can retain unrelated explicit grants.
+    powershell(
+        "$ErrorActionPreference='Stop'; "
+        "$acl=[System.Security.AccessControl.DirectorySecurity]::new(); "
+        "$acl.SetAccessRuleProtection($true,$false); "
+        f"$sid=[System.Security.Principal.SecurityIdentifier]::new('{sid}'); "
+        "$rule=[System.Security.AccessControl.FileSystemAccessRule]::new("
+        "$sid,[System.Security.AccessControl.FileSystemRights]::FullControl,"
+        "[System.Security.AccessControl.InheritanceFlags]'ContainerInherit, ObjectInherit',"
+        "[System.Security.AccessControl.PropagationFlags]::None,"
+        "[System.Security.AccessControl.AccessControlType]::Allow); "
+        "$acl.AddAccessRule($rule); "
+        f"Set-Acl -LiteralPath '{literal}' -AclObject $acl")
 
 
 def verify_private(path):
@@ -150,17 +178,31 @@ def migration_text(path, checkout=CHECKOUT):
 
 class Cluster:
     def __init__(self, root):
-        self.root = Path(root).resolve()
+        # Keep the lexical path so link/junction guards can inspect it before resolution.
+        self.root = Path(root).absolute()
         self.data = self.root / 'data'
         self.config_path = self.root / 'config.json'
         self.log = self.root / 'server.log'
 
-    def init(self):
-        if self.root.exists():
+    def require_empty_resume_root(self):
+        require_exact_private_root(self.root)
+        if not self.root.is_dir() or any(self.root.iterdir()):
+            raise ValueError('Resume requires an existing completely empty private root')
+
+    def init(self, *, resume_empty=False):
+        if self.root.is_symlink() or self.root.is_junction():
+            raise ValueError('Private root cannot be redirected')
+        if resume_empty:
+            self.require_empty_resume_root()
+        elif self.root.exists():
             raise ValueError('Private directory already exists; preserve and inspect, never overwrite')
         check_binaries()
         require_idle_port()
-        self.root.mkdir()
+        if resume_empty:
+            # Recheck after discovery; never repair a directory that acquired data.
+            self.require_empty_resume_root()
+        else:
+            self.root.mkdir()
         restrict_acl(self.root)
         verify_private(self.root)
         config = new_config(self.root)
@@ -319,7 +361,10 @@ def main(argv=None):
     parser.add_argument('--live-authorized', action='store_true',
                         help='Manager has reviewed this code and authorized isolated live operations')
     sub = parser.add_subparsers(dest='action', required=True)
-    for action in ('init', 'start', 'status', 'stop'):
+    init_parser = sub.add_parser('init')
+    init_parser.add_argument('--resume-init-empty', action='store_true',
+                             help='Resume only the exact existing empty private root; never overwrite files')
+    for action in ('start', 'status', 'stop'):
         sub.add_parser(action)
     apply_parser = sub.add_parser('apply', help='Explicit reviewed checkout migration only')
     apply_parser.add_argument('--file', type=Path, required=True)
@@ -334,7 +379,9 @@ def main(argv=None):
         if not args.live_authorized:
             raise ValueError('Live operations require explicit manager review and --live-authorized')
         cluster = authorized_cluster()
-        if args.action == 'apply':
+        if args.action == 'init':
+            cluster.init(resume_empty=args.resume_init_empty)
+        elif args.action == 'apply':
             path = args.file if args.file.is_absolute() else CHECKOUT / args.file
             cluster.apply(path)
         elif args.action == 'seed':
