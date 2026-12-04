@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "phase": "ENGINEERING_AUTHORIZED",
-  "implementation_authorized": true,
-  "worker_launch_authorized": true,
-  "service_start_authorized": true,
+  "phase": "PLATFORM_ABSORPTION_CLOSEOUT",
+  "implementation_authorized": false,
+  "worker_launch_authorized": false,
+  "service_start_authorized": false,
   "production_authorized": false,
   "provider_activation_authorized": false,
   "spend_authorized": false,
@@ -11,19 +11,26 @@
   "coordination_issue": 1,
   "manager": "VISION",
   "external_engineering": "Adam",
-  "next_gate": "Execute MISSION-RESEARCH-PIPELINE.md; deliver integrated synthetic research workflow",
-  "note": "Founder explicitly authorized engineering and subagents after VISION preparation report PR #4. This is a coordination record, not an enforcement boundary. No production, provider/account activation, spending or publication authorized.",
+  "next_gate": "Preserve and synchronize all SDM work; verified private Platform transfer before ending SDM session",
+  "note": "Founder superseded standalone engineering mission with closeout and permanent Platform consolidation. Only preservation, synchronization, transfer and necessary verification/corrections authorized here. All previous release restrictions remain.",
   "service_scope": "Isolated local synthetic development/test services only, verified scope and capacity; no public exposure or production.",
   "technical_approval": "Adam",
   "local_execution": "VISION",
   "founder_role": "Messenger for routine engineering; reserved business and production authority",
   "mission": {
+    "status": "superseded_by_closeout",
+    "order": "engineering/MISSION-RESEARCH-PIPELINE.md",
+    "remaining_work_destination": "Starq Platform"
+  },
+  "closeout": {
     "status": "active",
     "owner": "VISION",
-    "order": "engineering/MISSION-RESEARCH-PIPELINE.md",
-    "timebox_working_hours": 6,
-    "success": "verified PostgreSQL storage, persistent intake, durable worker, reproducible aggregate and browser integration",
-    "reporting": "accepted/partial/blocked capabilities with exact evidence; no percentage targets",
-    "technical_authority": "existing bounded conditional integration authority; unchanged release restrictions"
+    "order": "engineering/PLATFORM-ABSORPTION-CLOSEOUT.md",
+    "destination": "almstq/starq-platform (verify actual canonical private remote locally)",
+    "source_policy": "freeze independent development; preserve all work and history; retire from active use only after verified transfer",
+    "worker_scope": "existing and delegated bounded closeout/transfer tasks only",
+    "verification_scope": "isolated synthetic only; no production, shared service changes, or unrelated WIP",
+    "reporting": "exact source/destination commits, inventory and evidence, completed/transferred/partial/blocked; no percentages",
+    "archive_or_delete_authorized": false
   }
 }
