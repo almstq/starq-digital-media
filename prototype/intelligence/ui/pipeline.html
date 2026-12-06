@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research pipeline · Starq Intelligence</title><style>
+:root{color-scheme:dark;--bg:#10141b;--surface:#191f29;--text:#e8edf5;--muted:#aab7c8;--accent:#8baeff;--border:#394454}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}header{padding:16px 24px;border-bottom:1px solid var(--border);font-weight:700}main{max-width:1100px;margin:auto;padding:24px}section{background:var(--surface);padding:24px;border:1px solid var(--border);border-radius:12px}h1{margin-top:0}label{display:block;margin:12px 0}input,button{font:inherit;width:100%;min-height:44px;border-radius:8px;padding:8px 12px;border:1px solid var(--border);background:var(--bg);color:var(--text)}button{background:var(--accent);color:var(--bg);font-weight:600;cursor:pointer}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}p,small{color:var(--muted)}a{color:var(--accent)}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:12px 6px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}.pages{display:flex;gap:8px}#metadata{white-space:pre-line;overflow-wrap:anywhere}@media(max-width:760px){main{padding:12px}section{padding:16px}}
+</style><header>STARQ / Intelligence · <a href="/">Prototype intake</a></header><main><section><h1>Research pipeline</h1><p>Limited synthetic analytical slice. Counts are observations, not people or population estimates. No findings, exports or production readiness implied.</p>
+<label>Synthetic access token (memory only)<input id="token" type="password" maxlength="256" autocomplete="off"></label><label>Authorized synthetic project ID<input id="project" maxlength="256" autocomplete="off"></label><label>Exact question ID<input id="question" maxlength="256" autocomplete="off"></label><label>Exact question revision<input id="revision" type="number" min="1" max="4294967295" step="1"></label>
+<button id="refresh" type="button">Start fresh snapshot</button><p id="readstatus" role="status" aria-live="polite">Choose an authorized project and exact question revision. No data loaded.</p><p id="metadata"></p><div class="pages"><button id="previous" type="button" disabled>Previous page</button><button id="next" type="button" disabled>Next page</button></div><table><caption>Answers by scalar type; missing reasons remain separate. Zero-count declared categories are not missing observations.</caption><thead><tr><th scope="col">Answer</th><th scope="col">Type / missing reason</th><th scope="col">Observations</th></tr></thead><tbody id="rows"></tbody></table></section></main><script>
+const project=document.querySelector('#project'),question=document.querySelector('#question'),revision=document.querySelector('#revision'),rows=document.querySelector('#rows'),readstatus=document.querySelector('#readstatus'),metadata=document.querySelector('#metadata'),prev=document.querySelector('#previous'),next=document.querySelector('#next');
+const token=document.querySelector('#token');
+const pageSize=50;
+let version=0,current=null;
+function clear(){current=null;rows.replaceChildren();metadata.textContent='';prev.disabled=true;next.disabled=true;}
+const text=v=>typeof v==='string'&&v.trim()!==''&&v.length<=256;
+const integer=v=>Number.isSafeInteger(v)&&v>=0;
+const timestamp=v=>integer(v)&&v<=8640000000000;
+const utc=v=>new Date(v*1000).toISOString();
+function validate(d,scope,offset,prior){
+ if(!d||!text(d.snapshot)||!text(d.data_revision)||d.project_id!==scope.project||d.question_id!==scope.question||d.question_revision!==scope.revision||!timestamp(d.computed_at)||!(d.source_updated_at===null||(timestamp(d.source_updated_at)&&d.source_updated_at<=d.computed_at))||!d.job||!['unavailable','queued','running','retry_scheduled','succeeded','quarantined','cancelled'].includes(d.job.status)||!(d.job.status==='unavailable'?d.job.id===null:text(d.job.id))||!Array.isArray(d.sources)||d.sources.some(s=>!text(s))||new Set(d.sources).size!==d.sources.length||(d.denominator>0&&d.sources.length===0)||!integer(d.denominator)||!integer(d.answered)||!integer(d.missing)||d.answered+d.missing!==d.denominator||!integer(d.total_groups)||d.offset!==offset||!Array.isArray(d.items)||d.items.length!==Math.min(pageSize,Math.max(0,d.total_groups-offset))||d.next_offset!==(offset+d.items.length<d.total_groups?offset+d.items.length:null)||(offset>0&&offset>=d.total_groups))throw Error('Invalid analytics response. No partial results shown.');
+ const identity=JSON.stringify([d.snapshot,d.data_revision,d.project_id,d.question_id,d.question_revision,d.computed_at,d.source_updated_at,d.job,d.sources,d.denominator,d.answered,d.missing,d.total_groups]);
+ if(prior&&identity!==prior.identity)throw Error('Snapshot changed. Start fresh; no mixed pages shown.');
+ let pageCount=0;const seen=new Set();
+ for(const item of d.items){
+  if(!item||!integer(item.count)||item.count>d.denominator||!(item.answer===null||['string','number','boolean'].includes(typeof item.answer))||(typeof item.answer==='number'&&(!Number.isFinite(item.answer)||(Number.isInteger(item.answer)&&!Number.isSafeInteger(item.answer))))||(typeof item.answer==='string'&&item.answer.length>4096)||!(item.answer===null?text(item.missing_reason):item.missing_reason===null))throw Error('Invalid analytics row. No partial results shown.');
+  const key=JSON.stringify([item.answer,item.missing_reason]);if(seen.has(key))throw Error('Duplicate analytics row.');seen.add(key);pageCount+=item.count;
+ }
+ if(pageCount>d.denominator||(offset===0&&d.next_offset===null&&pageCount!==d.denominator))throw Error('Invalid analytics totals.');
+ return identity;
+}
+async function refresh(offset=0,keepSnapshot=false){
+ const requestVersion=++version,prior=keepSnapshot?current:null;
+ if(keepSnapshot&&!prior)return;
+ const scope=prior?prior.scope:{project:project.value,question:question.value,revision:Number(revision.value)};
+ clear();
+ if(!text(scope.project)||!text(scope.question)||!Number.isInteger(scope.revision)||scope.revision<1||scope.revision>4294967295){readstatus.textContent='Enter project, question and a positive exact revision.';return;}
+ readstatus.textContent='Loading aggregate snapshot…';
+ try{
+  let url='/pipeline/analytics?project_id='+encodeURIComponent(scope.project)+'&question_id='+encodeURIComponent(scope.question)+'&question_revision='+scope.revision+'&limit='+pageSize+'&offset='+offset;
+  if(prior)url+='&snapshot='+encodeURIComponent(prior.snapshot);
+  const r=await fetch(url,{cache:'no-store',credentials:'same-origin',headers:{'Accept':'application/json','Authorization':'Bearer '+token.value}});
+  if(requestVersion!==version)return;
+  if(r.status===401||r.status===403)throw Error('Access denied. No evidence displayed.');
+  if(r.status===409||r.status===410)throw Error('Snapshot stale or unavailable after evidence change. Start a fresh snapshot.');
+  if(r.status===422)throw Error('Invalid scope or page. No partial results shown.');
+  if(!r.ok)throw Error('Analytics unavailable. No previous results retained.');
+  const d=await r.json();if(requestVersion!==version)return;
+  const identity=validate(d,scope,offset,prior);
+  for(const item of d.items){
+   const tr=document.createElement('tr');
+   const label=item.answer===null?'Missing':item.answer===''?'(empty answer)':String(item.answer);
+   const type=item.answer===null?'missing · '+item.missing_reason:typeof item.answer;
+   for(const value of [label,type,item.count]){const td=document.createElement('td');td.textContent=value;tr.append(td);}rows.append(tr);
+  }
+  metadata.textContent='Project: '+d.project_id+' · Question: '+d.question_id+' revision '+d.question_revision+'\nDenominator: '+d.denominator+' observations (includes missing) · Answered: '+d.answered+' · Missing: '+d.missing+'\nSources: '+(d.sources.length?d.sources.join(', '):'none in snapshot')+'\nComputed (UTC): '+utc(d.computed_at)+' · Source freshness (UTC): '+(d.source_updated_at===null?'unavailable':utc(d.source_updated_at))+'\nJob at computation: '+d.job.status+(d.job.id?' · '+d.job.id:'')+'\nSnapshot: '+d.snapshot+' · Evidence revision: '+d.data_revision;
+  current={scope,snapshot:d.snapshot,offset,nextOffset:d.next_offset,identity};prev.disabled=offset===0;next.disabled=d.next_offset===null;
+  readstatus.textContent=d.denominator===0?'No active observations for this exact revision. Declared zero-count categories may be shown.':'Groups '+(offset+1)+'–'+(offset+d.items.length)+' of '+d.total_groups+'. Refresh to check for new evidence; this is not a live feed.';
+ }catch(e){if(requestVersion!==version)return;clear();readstatus.textContent=e.message;}
+}
+document.querySelector('#refresh').addEventListener('click',()=>refresh());
+prev.addEventListener('click',()=>{if(current&&current.offset>0)refresh(Math.max(0,current.offset-pageSize),true);});
+next.addEventListener('click',()=>{if(current&&current.nextOffset!==null)refresh(current.nextOffset,true);});
+for(const input of [project,question,revision,token])input.addEventListener('input',()=>{++version;clear();readstatus.textContent='Scope changed. Start a fresh snapshot.';});
+</script></html>

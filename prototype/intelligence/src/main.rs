@@ -1,6 +1,14 @@
 use axum::{extract::{State,Query},http::StatusCode,response::Html,routing::{get,post},Json,Router};
 use serde::{Deserialize,Serialize};
 use sqlx::{sqlite::SqlitePoolOptions,SqlitePool};
+mod analytics;
+mod intake;
+mod intake_http;
+mod jobs;
+mod storage;
+mod synthetic_auth;
+#[cfg(feature = "postgres-worker")]
+mod pipeline;
 #[derive(Deserialize)]
 struct Observation { source:String, external_key:String, question:String, answer:Option<String> }
 #[derive(Serialize,sqlx::FromRow)]
@@ -77,6 +85,16 @@ async fn counts_page(State(db):State<SqlitePool>,Query(q):Query<PageQuery>)->Res
 fn app(db:SqlitePool)->Router{Router::new().route("/",get(||async{Html(include_str!("../ui/index.html"))})).route("/social-accounts",get(||async{Html(include_str!("../ui/social-accounts.html"))})).route("/health",get(||async{"ok"})).route("/observations",post(ingest)).route("/counts",get(counts)).route("/counts/page",get(counts_page)).with_state(db)}
 #[tokio::main]
 async fn main()->Result<(),Box<dyn std::error::Error>>{
+ match std::env::var("STARQ_INTELLIGENCE_MODE") {
+  Ok(mode) if mode == "synthetic" => {
+   #[cfg(feature = "postgres-worker")]
+   return pipeline::serve().await;
+   #[cfg(not(feature = "postgres-worker"))]
+   return Err("Synthetic mode requires the postgres-worker build feature".into());
+  }
+  Ok(_) | Err(std::env::VarError::NotUnicode(_)) => return Err("Invalid application mode; refusing fallback".into()),
+  Err(std::env::VarError::NotPresent) => {}
+ }
  let db=init("sqlite://intelligence.db?mode=rwc").await?;
  let listener=tokio::net::TcpListener::bind("127.0.0.1:8787").await?;
  axum::serve(listener,app(db)).await?;Ok(())
