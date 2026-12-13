@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Starq Post</title>
+<style>
+:root{color-scheme:dark;--bg:#10141b;--surface:#191f29;--text:#e8edf5;--muted:#aab7c8;--accent:#8baeff;--border:#394454}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+header{padding:16px 24px;border-bottom:1px solid var(--border);font-weight:700;display:flex;align-items:center;gap:12px}
+header a{color:var(--accent);text-decoration:none}
+header a:hover{text-decoration:underline}
+main{max-width:800px;margin:auto;padding:24px}
+section{background:var(--surface);padding:24px;border:1px solid var(--border);border-radius:12px}
+h1{margin-top:0;font-size:1.75rem;line-height:1.25}
+.meta{font-size:0.9rem;color:var(--muted);margin-bottom:16px}
+.body{white-space:pre-wrap;line-height:1.75;color:var(--text)}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--border);margin:12px 0;display:block}
+.empty,.error{color:var(--muted);padding:12px 0}
+a.back{color:var(--accent);text-decoration:none}
+a.back:hover{text-decoration:underline}
+@media(max-width:760px){main{padding:12px}}
+</style>
+<header>STARQ / Post <a class="back" href="feed.html">← Feed</a></header>
+<main>
+<section>
+<h1 id="title">Loading…</h1>
+<div id="meta" class="meta"></div>
+<div id="body" class="body"></div>
+<div id="images"></div>
+<p id="status" role="status" class="error"></p>
+</section>
+</main>
+<script>
+function fmtDate(s){if(!s)return'';try{return new Date(s).toLocaleString()}catch(e){return String(s)}}
+function getParam(name){const u=new URLSearchParams(location.search);return u.get(name)}
+async function load(){
+  const id=getParam('id');
+  const titleEl=document.getElementById('title'),metaEl=document.getElementById('meta');
+  const bodyEl=document.getElementById('body'),imagesEl=document.getElementById('images');
+  const statusEl=document.getElementById('status');
+  if(!id){titleEl.textContent='Post not found';metaEl.textContent='No post id provided.';return;}
+  try{
+    const r=await fetch('/api/v1/media/posts/'+encodeURIComponent(id),{cache:'no-store'});
+    if(r.status===404)throw Error('Post not found');
+    if(!r.ok)throw Error('Failed to load post (HTTP '+r.status+')');
+    const p=await r.json();
+    document.title=(p.title||'Post')+' - Starq';
+    titleEl.textContent=p.title||'Untitled';
+    metaEl.textContent='Published '+fmtDate(p.published_at)+(p.id?' · id: '+p.id:'');
+    bodyEl.textContent=p.body||'';
+    imagesEl.replaceChildren();
+    if(Array.isArray(p.images)&&p.images.length){
+      for(const img of p.images){
+        const src=img&&img.url?img.url:img;
+        const el=document.createElement('img');
+        el.src=src;el.alt=img&&img.alt?img.alt:'';
+        imagesEl.append(el);
+      }
+    }else{
+      imagesEl.textContent='No images.';
+    }
+  }catch(e){statusEl.textContent='Error: '+e.message;}
+}
+load();
+</script>
+</html>
