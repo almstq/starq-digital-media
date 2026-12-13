@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Starq Admin</title>
+<style>
+:root{color-scheme:dark;--bg:#10141b;--surface:#191f29;--text:#e8edf5;--muted:#aab7c8;--accent:#8baeff;--border:#394454}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+header{padding:16px 24px;border-bottom:1px solid var(--border);font-weight:700;display:flex;align-items:center;gap:12px}
+header a{color:var(--accent);text-decoration:none}
+header a:hover{text-decoration:underline}
+main{max-width:1100px;margin:auto;padding:24px}
+section{background:var(--surface);padding:24px;border:1px solid var(--border);border-radius:12px;margin-bottom:16px}
+h1,h2{margin-top:0}
+label{display:block;margin:12px 0 4px;font-size:0.95rem;color:var(--muted)}
+input,textarea,button{font:inherit;width:100%;min-height:44px;border-radius:8px;padding:8px 12px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
+textarea{min-height:120px;vertical-align:top}
+button{background:var(--accent);color:var(--bg);font-weight:600;cursor:pointer}
+button.secondary{background:var(--surface);color:var(--text)}
+button:disabled{opacity:0.5;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+p,small{color:var(--muted)}
+.ok{color:var(--accent)}.bad{color:#ff8a8a}
+.hidden{display:none}
+.grid{display:grid;gap:16px;grid-template-columns:1fr 1.4fr}
+@media(max-width:760px){main{padding:12px}.grid{grid-template-columns:1fr}}
+</style>
+<header>STARQ / Admin <a href="feed.html">← Feed</a> <a href="index.html">Intelligence</a></header>
+<main>
+<section id="auth">
+<h1>Admin login</h1>
+<p id="authstatus" role="status"></p>
+<form id="login">
+<label>Account ID<input name="account_id" required placeholder="e.g. acct-dev-1"></label>
+<button type="button" id="checksession" class="secondary">Check session</button>
+<button>Log in (dev)</button>
+</form>
+</section>
+<section id="dashboard" class="hidden">
+<h1>Admin dashboard</h1>
+<p id="me" class="meta"></p>
+<p id="status" role="status"></p>
+<div class="grid">
+<section>
+<h2>Create draft</h2>
+<form id="draft">
+<label>Title<input name="title" required maxlength="256"></label>
+<label>Body<textarea name="body" required maxlength="4096"></textarea></label>
+<button type="button" id="cleardraft" class="secondary">Clear</button>
+<button>Create draft (POST /api/v1/media/admin/posts)</button>
+</form>
+<p id="draftstatus" role="status"></p>
+</section>
+<section>
+<h2>Upload asset</h2>
+<form id="asset">
+<label>Post ID<input name="postId" required placeholder="e.g. abc-123"></label>
+<label>Image file<input type="file" name="file" accept="image/*" required></label>
+<button>Upload asset (multipart POST /api/v1/media/admin/posts/:id/assets)</button>
+</form>
+<p id="assetstatus" role="status"></p>
+</section>
+</div>
+<section>
+<h2>Publish draft</h2>
+<form id="publish">
+<label>Post ID<input name="postId" required placeholder="e.g. abc-123"></label>
+<button>Publish post (POST /api/v1/media/admin/posts/:id/publish)</button>
+</form>
+<p id="publishstatus" role="status"></p>
+</section>
+<button id="logout" class="secondary">Log out</button>
+</section>
+</main>
+<script>
+const API_BASE='';
+const LOGIN_URL='/api/dev/login';
+const ME_URL='/api/dev/me';
+const DRAFTS_URL='/api/v1/media/admin/posts';
+const tokenKey='starq_admin_token';
+let currentDraftId=null;
+const draftMeta={};
+const META_KEY='starq_draft_meta';
+function saveMeta(){try{sessionStorage.setItem(META_KEY,JSON.stringify(draftMeta));}catch(_){}}
+function loadMeta(){try{const raw=sessionStorage.getItem(META_KEY);if(raw)Object.assign(draftMeta,JSON.parse(raw));}catch(_){}}
+// Load any draft metadata left in this tab so a reload can still publish.
+loadMeta();
+
+function $el(id){return document.getElementById(id)}
+function set(id,text){const e=$el(id);if(e)e.textContent=text;}
+function headers(){const h={};const t=sessionStorage.getItem(tokenKey);if(t)h['Authorization']='Bearer '+t;return h;}
+function showSection(authenticated){
+  $el('auth').classList.toggle('hidden',authenticated);
+  $el('dashboard').classList.toggle('hidden',!authenticated);
+  if(!authenticated){sessionStorage.removeItem(tokenKey);currentDraftId=null;}
+}
+async function me(){
+  try{
+    const r=await fetch(ME_URL,{headers:headers(),cache:'no-store'});
+    if(r.status===401||r.status===403){showSection(false);set('me','');return;}
+    if(!r.ok)throw Error('Session check failed (HTTP '+r.status+')');
+    const d=await r.json();
+    set('me','Signed in as '+(d.username||d.user||JSON.stringify(d)));
+    showSection(true);
+  }catch(e){set('me','Session check failed: '+e.message);showSection(false);}
+}
+async function apiJSON(url,method,body){
+  const h=Object.assign({'Content-Type':'application/json'},headers());
+  const r=await fetch(url,{method,headers:h,body:body?JSON.stringify(body):undefined,cache:'no-store'});
+  let data;try{data=await r.json();}catch(_){data=null;}
+  return {ok:r.ok,status:r.status,data};
+}
+async function apiFormData(url,formData){
+  const r=await fetch(url,{method:'POST',headers:headers(),body:formData,cache:'no-store'});
+  let data;try{data=await r.json();}catch(_){data=null;}
+  return {ok:r.ok,status:r.status,data};
+}
+function status(id,msg,ok){const e=$el(id);if(e){e.textContent=msg;e.className=ok?'ok':'bad';}}
+function enableForm(form,enable){for(const el of form.elements)el.disabled=!enable;}
+
+// --- Login ---
+$el('login').addEventListener('submit',async e=>{
+  e.preventDefault();const form=e.target;
+  const fd=new FormData(form);
+  const body={account_id:fd.get('account_id')};
+  enableForm(form,false);
+  try{
+    const res=await apiJSON(LOGIN_URL,'POST',body);
+    if(!res.ok)throw Error(res.data&&res.data.error?res.data.error:'Login failed (HTTP '+res.status+')');
+    const token=res.data&&(res.data.token||res.data.access_token||res.data.session_token);
+    if(!token)throw Error('Login returned no token');
+    sessionStorage.setItem(tokenKey,token);
+    set('authstatus','Logged in.','ok');
+    await me();
+  }catch(e){set('authstatus','Error: '+e.message,'bad')}finally{enableForm(form,true);}
+});
+$el('checksession').addEventListener('click',me);
+
+// --- Create draft ---
+$el('draft').addEventListener('submit',async e=>{
+  e.preventDefault();const form=e.target;
+  const fd=new FormData(form);
+  const body={title:fd.get('title'),body:fd.get('body')};
+  enableForm(form,false);
+  try{
+    const res=await apiJSON(DRAFTS_URL,'POST',body);
+    if(!res.ok)throw Error(res.data&&res.data.error?res.data.error:'Draft creation failed (HTTP '+res.status+')');
+    const d=res.data||{};
+    currentDraftId=d.id||d.postId||d._id;
+    if(currentDraftId)draftMeta[currentDraftId]={revision:d.revision||1,contentHash:d.contentHash||'',assetHashes:[]};
+    saveMeta();
+    set('draftstatus','Draft created: id='+(currentDraftId||'(unknown)'),'ok');
+    $el('asset').postId.value=currentDraftId||'';
+    $el('publish').postId.value=currentDraftId||'';
+    form.reset();
+  }catch(e){set('draftstatus','Error: '+e.message,'bad')}finally{enableForm(form,true);}
+});
+$el('cleardraft').addEventListener('click',()=>{$el('draft').reset();currentDraftId=null;set('draftstatus','');});
+
+// --- Upload asset (multipart) ---
+$el('asset').addEventListener('submit',async e=>{
+  e.preventDefault();const form=e.target;
+  const fd=new FormData(form);
+  const postId=fd.get('postId');const file=fd.get('file');
+  if(!postId){set('assetstatus','Post ID is required.','bad');return;}
+  enableForm(form,false);
+  fd.delete('postId');
+  try{
+    const res=await apiFormData('/api/v1/media/admin/posts/'+encodeURIComponent(postId)+'/assets',fd);
+    if(!res.ok)throw Error(res.data&&res.data.error?res.data.error:'Asset upload failed (HTTP '+res.status+')');
+    const sha256=res.data&&res.data.sha256;
+    if(sha256){if(!draftMeta[postId])draftMeta[postId]={revision:1,contentHash:'',assetHashes:[]};draftMeta[postId].assetHashes.push(sha256);saveMeta();}
+    set('assetstatus','Asset uploaded for post '+postId, 'ok');
+    form.reset();
+  }catch(e){set('assetstatus','Error: '+e.message,'bad')}finally{enableForm(form,true);}
+});
+
+// --- Publish ---
+$el('publish').addEventListener('submit',async e=>{
+  e.preventDefault();const form=e.target;
+  const fd=new FormData(form);const postId=fd.get('postId');
+  if(!postId){set('publishstatus','Post ID is required.','bad');return;}
+  const meta=draftMeta[postId];
+  if(!meta){set('publishstatus','Error: no draft metadata for this post in this session (create the draft here first).','bad');return;}
+  enableForm(form,false);
+  try{
+    const res=await apiJSON('/api/v1/media/admin/posts/'+encodeURIComponent(postId)+'/publish','POST',{revision:meta.revision,approvedContentHash:meta.contentHash,approvedAssetHashes:meta.assetHashes});
+    if(!res.ok)throw Error(res.data&&res.data.error?res.data.error:'Publish failed (HTTP '+res.status+')');
+    set('publishstatus','Post '+postId+' published.','ok');
+    form.reset();
+  }catch(e){set('publishstatus','Error: '+e.message,'bad')}finally{enableForm(form,true);}
+});
+
+// --- Logout ---
+$el('logout').addEventListener('click',()=>{showSection(false);set('status','Logged out.','ok');});
+
+// --- Boot ---
+me();
+</script>
+</html>
